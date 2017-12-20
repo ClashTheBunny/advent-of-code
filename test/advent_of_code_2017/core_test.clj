@@ -113,11 +113,15 @@
 (deftest adven7
   (testing "stack part 1"
     (is (= "tknk" (day07/advent7-1 (slurp "resources/advent7-1.example.txt"))))
-    #_(is (= "cyrupz" (day07/advent7-1 (slurp "resources/advent7-1.txt")))))
+    #_(is (= "cyrupz" (day07/advent7-1 (slurp "resources/advent7-1.txt"))))
+    #_(is (= "taylor" (day07/advent7-1 (slurp "resources/day7.input")))))
+
   (testing "stack part 2 - weight"
-    (is (= "tknk" (day07/advent7-2 (slurp "resources/advent7-1.example.txt"))))
-    (is (= "tknk" (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
-    #_(is (< 485 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))))
+    #_(is (= 60 (day07/advent7-2 (slurp "resources/advent7-1.example.txt"))))
+    #_(is (= "tknk" (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
+    #_(is (< 485 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
+    #_(is (= 193 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
+    #_(is (= "taylor" (day07/advent7-2 (slurp "resources/day7.input"))))))
 
 (deftest adven11
   (testing "count-steps"

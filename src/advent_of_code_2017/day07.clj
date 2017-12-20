@@ -38,12 +38,12 @@
   ;(if (nil? (:children element))
   ;    (pp/pprint (assoc element :child-weight (:weight element))))
   (if (nil? (:children element))
-      (assoc-in element [:child-weight] (:weight element))
-      (assoc element :children     (map sum-children (:children element)); (assoc-in element [:child-weight] (reduce (comp :child-weight +) (map sum-children (:children element))))))
-                     ;:child-weight (reduce #(+ %1 (:child-weight %2)) (map sum-children (:children element))))))
-                     :child-weight (reduce + (map (comp :weight sum-children) (:children element)))
-                     :total-weight (+ (:weight element) (reduce + (map (comp :weight sum-children) (:children element)))))))
-
+      (assoc element :total-weight (:weight element)
+                     :child-weight 0)
+      (assoc element :children     (map sum-children (:children element))
+                     :child-weight (reduce + (pmap (comp :total-weight sum-children) (:children element)))
+                     :total-weight (+ (:weight element) (reduce + (pmap (comp :total-weight sum-children) (:children element))))
+                     :child-weights (pmap (comp :total-weight sum-children) (:children element)))))
 (defn build-tree [process-list]
   (let [elements (->> process-list
                    s/split-lines
@@ -54,14 +54,22 @@
     (build-tree-from-roots-leaves roots leaves)))
 
 (defn walk-tree [process-tree]
-  (let [child-weight-set (set (map :total-weight (:children process-tree)))]
-       (if (and (not (contains? child-weight-set nil)) (= 2 (count child-weight-set)))
-           [process-tree (frequencies (map :total-weight (:children process-tree)))]
+  (let [child-weights      (map :total-weight  (:children process-tree))
+        grandchild-weights (map :child-weights (:children process-tree))
+        good-weights       (first (first (filter #(< 1 (val %)) (frequencies child-weights))))
+        bad-weight        (first (first (filter #(= 1 (val %)) (frequencies child-weights))))]
+       (if (and (not (contains? (set child-weights) nil))
+                (= 2 (count (set child-weights)))
+                (= (count (:children process-tree)) (count (set grandchild-weights))))
+           {:tree (first (filter #(= bad-weight (:total-weight %))
+                                 (:children process-tree)))
+            :weights (frequencies child-weights)
+            :good    good-weights
+            :bad     bad-weight}
            (pmap walk-tree (:children process-tree)))))
 
 (defn advent7-2 [process-list]
   (let [tree   (build-tree process-list)
-        ans (flatten (walk-tree (sum-children tree)))]
-    (pp/pprint (first ans))
-    (pp/pprint (second ans))
-    ans))
+        ans    (walk-tree (:tree (walk-tree (:tree (walk-tree (sum-children tree))))))]
+    (+ (:weight (:tree ans))
+       (- (:good ans) (:bad ans)))))
