@@ -123,6 +123,11 @@
     #_(is (= 193 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
     #_(is (= "taylor" (day07/advent7-2 (slurp "resources/day7.input"))))))
 
+(deftest advent8
+  (testing "largest value after execution"
+    (is (= 1 (day08/advent8-1 (slurp "resources/advent8.example.txt"))))
+    #_(is (= 42 (day08/advent8-1 (slurp "resources/advent8.txt"))))))
+
 (deftest adven11
   (testing "count-steps"
     #_(is (= 3 (day11/advent11-1 (day11/parse-path "ne,ne,ne"))))
