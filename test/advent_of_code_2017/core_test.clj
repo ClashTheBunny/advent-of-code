@@ -126,7 +126,10 @@
 (deftest advent8
   (testing "largest value after execution"
     (is (= 1 (day08/advent8-1 (slurp "resources/advent8.example.txt"))))
-    #_(is (= 42 (day08/advent8-1 (slurp "resources/advent8.txt"))))))
+    (is (= 5946 (day08/advent8-1 (slurp "resources/advent8.txt")))))
+  (testing "largest value during execution"
+    (is (= 10 (day08/advent8-2 (slurp "resources/advent8.example.txt"))))
+    (is (= 5946 (day08/advent8-2 (slurp "resources/advent8.txt"))))))
 
 (deftest adven11
   (testing "count-steps"
