@@ -131,6 +131,15 @@
     (is (= 10 (day08/advent8-2 (slurp "resources/advent8.example.txt"))))
     (is (= 6026N (day08/advent8-2 (slurp "resources/advent8.txt"))))))
 
+(deftest advent9
+  (testing "garbage deletion"
+    (is (= "" (s/trim (day09/garbage-deletion (slurp "resources/advent9.example.garbage.txt"))))))
+  (testing "group counting"
+    (is (= [1 3 3 6 1 1 5 2] (map day09/count-groups (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.example.whole-streams.txt")))))))
+  (testing "group scoreing"
+    (is (= '(1 6 5 16 1 9 9 3) (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.example.scores.txt"))))))
+    (is (= 13154 (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.txt"))))))))
+
 (deftest adven11
   (testing "count-steps"
     #_(is (= 3 (day11/advent11-1 (day11/parse-path "ne,ne,ne"))))
