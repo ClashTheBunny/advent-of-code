@@ -129,7 +129,7 @@
     (is (= 5946 (day08/advent8-1 (slurp "resources/advent8.txt")))))
   (testing "largest value during execution"
     (is (= 10 (day08/advent8-2 (slurp "resources/advent8.example.txt"))))
-    (is (= 5946 (day08/advent8-2 (slurp "resources/advent8.txt"))))))
+    (is (= 6026N (day08/advent8-2 (slurp "resources/advent8.txt"))))))
 
 (deftest adven11
   (testing "count-steps"
