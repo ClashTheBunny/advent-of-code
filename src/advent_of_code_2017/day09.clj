@@ -7,8 +7,17 @@
 (defn garbage-deletion [stream-string]
   (-> stream-string
     (s/replace #"!." "")
+    ; (#(do (println (count %))
+    ;       %))
     (s/replace #"<[^>]*>" "")))
+    ; (#(do (println (count %))
+    ;       %))))
 
+(defn garbage-deletion-with-count [stream-string]
+  (let [remove-canceled (s/replace stream-string #"!." "")
+        remove-inside-garbage (s/replace remove-canceled #"<[^>]*>" "<>")]
+    {:cleaned-string (s/replace remove-inside-garbage #"<[^>]*>" "")
+     :garbage-deleted (- (count remove-canceled) (count remove-inside-garbage))}))
 (defn count-groups [stream-string]
   (count (s/replace stream-string #"[^{]" "")))
 
