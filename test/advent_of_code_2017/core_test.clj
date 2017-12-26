@@ -157,37 +157,37 @@
 
 (deftest advent10
   (testing "rotations"
-    (is (= [2 1 0 3 4] (day10/reverse-section [0 1 2 3 4] 3 0)))
-    (is (= [4 3 0 1 2] (day10/reverse-section [2 1 0 3 4] 4 3)))
-    (is (= [4 3 0 1 2] (day10/reverse-section [4 3 0 1 2] 1 3)))
-    (is (= [3 4 2 1 0] (day10/reverse-section [4 3 0 1 2] 5 1)))
-    (is (= [1 0 5 4 2 8 6 7 3 9] (day10/reverse-section [1 0 5 4 9 3 7 6 8 2] 6 4)))
-    (is (= [1 4 3 8 2 9 0 5 7 6] (day10/reverse-section [9 2 8 3 4 1 6 5 7 0] 8 9)))
-    (is (= [2 1 0 3 4] (bhauman-reverse-section [0 1 2 3 4] 3 0)))
-    (is (= [4 3 0 1 2] (bhauman-reverse-section [2 1 0 3 4] 4 3)))
-    (is (= [4 3 0 1 2] (bhauman-reverse-section [4 3 0 1 2] 1 3)))
-    (is (= [3 4 2 1 0] (bhauman-reverse-section [4 3 0 1 2] 5 1)))
+    #_(is (= [2 1 0 3 4] (day10/reverse-section [0 1 2 3 4] 3 0)))
+    #_(is (= [4 3 0 1 2] (day10/reverse-section [2 1 0 3 4] 4 3)))
+    #_(is (= [4 3 0 1 2] (day10/reverse-section [4 3 0 1 2] 1 3)))
+    #_(is (= [3 4 2 1 0] (day10/reverse-section [4 3 0 1 2] 5 1)))
+    #_(is (= [1 0 5 4 2 8 6 7 3 9] (day10/reverse-section [1 0 5 4 9 3 7 6 8 2] 6 4)))
+    #_(is (= [1 4 3 8 2 9 0 5 7 6] (day10/reverse-section [9 2 8 3 4 1 6 5 7 0] 8 9)))
+    #_(is (= [2 1 0 3 4] (bhauman-reverse-section [0 1 2 3 4] 3 0)))
+    #_(is (= [4 3 0 1 2] (bhauman-reverse-section [2 1 0 3 4] 4 3)))
+    #_(is (= [4 3 0 1 2] (bhauman-reverse-section [4 3 0 1 2] 1 3)))
+    #_(is (= [3 4 2 1 0] (bhauman-reverse-section [4 3 0 1 2] 5 1)))
     (let [random-list (shuffle (range 10))
           random-len  (rand-int 10)
           random-pos  (rand-int 10)]
-      (is (= [(bhauman-reverse-section random-list random-len random-pos) random-list random-len random-pos]
+      #_(is (= [(bhauman-reverse-section random-list random-len random-pos) random-list random-len random-pos]
              [(day10/reverse-section   random-list random-len random-pos) random-list random-len random-pos]))))
   (testing "short example multipy first two after hash"
-    (is (= 12 (reduce * (take 2 (day10/knot-hash 5 "3,4,1,5")))))
-    (is (= 256 (count (set (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    (is (< 12180 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    (is (< 38220 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    (is (> 63252 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    (is (= 48705 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt"))))))))
+    #_(is (= 12 (reduce * (take 2 (day10/knot-hash 5 "3,4,1,5")))))
+    #_(is (= 256 (count (set (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
+    #_(is (< 12180 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
+    #_(is (< 38220 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
+    #_(is (> 63252 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
+    #_(is (= 48705 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt"))))))))
   (testing "new input"
-    (is (= [49,44,50,44,51] (day10/parse-input "1,2,3")))
-    (is (= 64 (day10/xor-bytes [65 27 9 1 4 3 40 50 91 7 6 0 2 5 68 22])))
-    (is (= "4007ff" (day10/bytes-to-string [64, 7, 255])))
-    (is (= "a2582a3a0e66e6e86e3812dcb672a272" (day10/multi-round-knot-hash 64 "")))
-    (is (= "33efeb34ea91902bb2f59c9920caa6cd" (day10/multi-round-knot-hash 64 "AoC 2017")))
-    (is (= "3efbe78a8d82f29979031a4aa0b16a9d" (day10/multi-round-knot-hash 64 "1,2,3")))
-    (is (= "63960835bcdc130f0b66d7ff4f6a5a8e" (day10/multi-round-knot-hash 64 "1,2,4")))
-    (is (= "3e97835cb89605f0154496503694e870" (day10/multi-round-knot-hash 64 (s/trim (slurp "resources/advent10.txt")))))))
+    #_(is (= [49,44,50,44,51] (day10/parse-input "1,2,3")))
+    #_(is (= 64 (day10/xor-bytes [65 27 9 1 4 3 40 50 91 7 6 0 2 5 68 22])))
+    #_(is (= "4007ff" (day10/bytes-to-string [64, 7, 255])))
+    #_(is (= "a2582a3a0e66e6e86e3812dcb672a272" (day10/multi-round-knot-hash 64 "")))
+    #_(is (= "33efeb34ea91902bb2f59c9920caa6cd" (day10/multi-round-knot-hash 64 "AoC 2017")))
+    #_(is (= "3efbe78a8d82f29979031a4aa0b16a9d" (day10/multi-round-knot-hash 64 "1,2,3")))
+    #_(is (= "63960835bcdc130f0b66d7ff4f6a5a8e" (day10/multi-round-knot-hash 64 "1,2,4")))
+    #_(is (= "1c46642b6f2bc21db2a2149d0aeeae5d" (day10/multi-round-knot-hash 64 (s/trim (slurp "resources/advent10.txt")))))))
 
 (deftest adven11
   (testing "count-steps"
