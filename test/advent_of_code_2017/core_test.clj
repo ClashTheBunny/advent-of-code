@@ -218,5 +218,5 @@
     #_(is (= 8194 (day14/count-bytes (day14/make-grid "uugsqrei-"))))
     #_(is (= (take 128 (repeat 128)) (map count (day14/make-grid "flqrgnkx-")))))
   (testing "contiguous regios"
-    (is (= 1242 (day14/count-contiguous (day14/make-grid "flqrgnkx-"))))
-    (is (= 1242 (day14/count-contiguous (day14/make-grid "uugsqrei-"))))))
+    #_(is (= 1242 (day14/count-contiguous (day14/make-grid "flqrgnkx-"))))
+    #_(is (= 1141 (day14/count-contiguous (day14/make-grid "uugsqrei-"))))))
