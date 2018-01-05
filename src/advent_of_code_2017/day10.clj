@@ -61,5 +61,5 @@
            (inc skip-size))))))
 
 (defn multi-round-knot-hash [rounds salt]
-  (println (s/trim salt))
-  (bytes-to-string (map xor-bytes (partition 16 (knot-hash (range 256) (flatten (repeat 64 (concat (parse-input salt) input-tail))) 0 0)))))
+  ;(println (s/trim salt))
+  (map xor-bytes (partition 16 (knot-hash (range 256) (flatten (repeat 64 (concat (parse-input salt) input-tail))) 0 0))))
