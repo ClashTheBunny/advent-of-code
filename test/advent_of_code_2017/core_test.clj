@@ -14,7 +14,8 @@
             [advent-of-code-2017.day10 :as day10]
             [advent-of-code-2017.day11 :as day11]
             [advent-of-code-2017.day12 :as day12]
-            [advent-of-code-2017.day14 :as day14]))
+            [advent-of-code-2017.day14 :as day14]
+            [advent-of-code-2017.day24 :as day24]))
 
 (deftest adven1-1
   (testing "simple"
@@ -220,3 +221,12 @@
   (testing "contiguous regios"
     #_(is (= 1242 (day14/count-contiguous (day14/make-grid "flqrgnkx-"))))
     #_(is (= 1141 (day14/count-contiguous (day14/make-grid "uugsqrei-"))))))
+
+(deftest advent24
+  (testing "strongest"
+    #_(is (= 31 (day24/strongest (day24/build-bridges (slurp "resources/advent24.example.txt")))))
+    #_(is (= 1695 (day24/strongest (day24/build-bridges (slurp "resources/advent24.txt"))))))
+  (testing "strongest-longest"
+    #_(is (= 19 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.example.txt")))))
+    #_(is (= 1673 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.txt")))))))
+    ; had to crank up :jvm-opts to ["-Xmx8g" "-server"]
