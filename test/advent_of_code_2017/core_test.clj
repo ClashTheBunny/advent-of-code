@@ -15,7 +15,8 @@
             [advent-of-code-2017.day11 :as day11]
             [advent-of-code-2017.day12 :as day12]
             [advent-of-code-2017.day14 :as day14]
-            [advent-of-code-2017.day24 :as day24]))
+            [advent-of-code-2017.day24 :as day24]
+            [advent-of-code-2017.day25 :as day25]))
 
 (deftest adven1-1
   (testing "simple"
@@ -230,3 +231,8 @@
     #_(is (= 19 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.example.txt")))))
     #_(is (= 1673 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.txt")))))))
     ; had to crank up :jvm-opts to ["-Xmx8g" "-server"]
+
+(deftest advent25
+  (testing "checksum"
+    #_(is (= 3 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/advent25.example.txt"))))))
+    #_(is (= 3745 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/advent25.txt"))))))))
