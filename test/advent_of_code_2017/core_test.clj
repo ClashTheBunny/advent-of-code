@@ -15,6 +15,7 @@
             [advent-of-code-2017.day11 :as day11]
             [advent-of-code-2017.day12 :as day12]
             [advent-of-code-2017.day14 :as day14]
+            [advent-of-code-2017.day21 :as day21]
             [advent-of-code-2017.day24 :as day24]
             [advent-of-code-2017.day25 :as day25]))
 
@@ -222,6 +223,14 @@
   (testing "contiguous regios"
     #_(is (= 1242 (day14/count-contiguous (day14/make-grid "flqrgnkx-"))))
     #_(is (= 1141 (day14/count-contiguous (day14/make-grid "uugsqrei-"))))))
+
+(deftest advent21
+  (testing "similarity"
+     (is (= #{".#./..#/###"} #{(map day21/normalize [".#./#../###" "#../#.#/##." "###/..#/.#." ".#./..#/###"])})))
+  (testing "example-rules"
+     (is (= "##.##./#..#../....../##.##./#..#../......" (day21/generate (slurp "resources/advent21.example.txt") ".#./..#/###" 2)))
+     (is (= 12 (day21/count-pixels "##.##./#..#../....../##.##./#..#../......")))
+     #_(is (= 12 (day21/count-pixels (day21/generate (day21/parse-rules (slurp "resources/advent21.example.txt")) ".#./..#/###" 2))))))
 
 (deftest advent24
   (testing "strongest"
