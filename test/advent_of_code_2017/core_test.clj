@@ -219,6 +219,10 @@
     #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/advent12.example.txt")))))
     #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/advent12.txt")))))))
 
+(deftest advent13
+  (testing "firewall cost"
+    (is (= 24 (day13/advent13-1 (day13/load-firewall (slurp "resources/advent13.example.txt")))))))
+
 (deftest advent14
   (testing "diskimage"
     #_(is (= [10 0 12 2 0 1 7] (day14/hex-string-to-byte-array "a0c2017")))
