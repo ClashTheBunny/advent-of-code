@@ -234,14 +234,27 @@
     #_(is (= 1242 (day14/count-contiguous (day14/make-grid "flqrgnkx-"))))
     #_(is (= 1141 (day14/count-contiguous (day14/make-grid "uugsqrei-"))))))
 
+(deftest advent15
+  (testing "first 5"
+    (is (= [1092455 1181022009 245556042 1744312007 1352636452] (take 5 (day15/gen-a 65))))
+    (is (= [430625591 1233683848 1431495498 137874439 285222916] (take 5 (day15/gen-b 8921)))))
+  (testing "binary representation"
+    (is (= "00000000000100001010101101100111" (day15/format-int 32 (first (day15/gen-a 65)))))
+    (is (= "00011001101010101101001100110111" (day15/format-int 32 (first (day15/gen-b 8921))))))
+
+  (testing "binary last 16"
+    (is (= 1   (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 5 0)))
+    #_(is (= 588 (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 40000000 0)))))
+
+
 (deftest advent21
-  (testing "similarity"
-     (is (= [[ 0 1 0][0 0 1][1 1 1]] (day21/parse ".#./..#/###")))
-     (is (= #{".#./..#/###"} (into #{} (mapv day21/normalize [".#./#../###" "#../#.#/##." "###/..#/.#." ".#./..#/###"])))))
-  (testing "example-rules"
-     #_(is (= "##.##./#..#../....../##.##./#..#../......" (day21/generate (slurp "resources/advent21.example.txt") ".#./..#/###" 2)))
-     #_(is (= 12 (day21/count-pixels "##.##./#..#../....../##.##./#..#../......")))
-     #_(is (= 12 (day21/count-pixels (day21/generate (day21/parse-rules (slurp "resources/advent21.example.txt")) ".#./..#/###" 2))))))
+ (testing "similarity"
+    #_(is (= [[ 0 1 0][0 0 1][1 1 1]] (day21/parse ".#./..#/###")))
+    #_(is (= #{".#./..#/###"} (into #{} (mapv day21/normalize [".#./#../###" "#../#.#/##." "###/..#/.#." ".#./..#/###"])))))
+ (testing "example-rules"
+    #_(is (= "##.##./#..#../....../##.##./#..#../......" (day21/generate (slurp "resources/advent21.example.txt") ".#./..#/###" 2)))
+    #_(is (= 12 (day21/count-pixels "##.##./#..#../....../##.##./#..#../......")))
+    #_(is (= 12 (day21/count-pixels (day21/generate (day21/parse-rules (slurp "resources/advent21.example.txt")) ".#./..#/###" 2))))))
 
 (deftest advent24
   (testing "strongest"
