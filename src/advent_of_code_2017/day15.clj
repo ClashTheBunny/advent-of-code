@@ -15,4 +15,5 @@
   (s/join "" (take-last len (pp/cl-format nil (str "~32,'0',B") in))))
 
 (defn judge [seq-a seq-b count matches]
-  #_(filter #(= ))(take count (partition 2 (map (partial format-int 16) (interleave seq-a seq-b)))))
+    (filter (fn [pair] (= (first pair) (second pair)))
+            (take count (partition 2 (map (partial format-int 16) (interleave seq-a seq-b))))))

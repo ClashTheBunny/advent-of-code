@@ -221,7 +221,7 @@
 
 (deftest advent13
   (testing "firewall cost"
-    (is (= 24 (day13/advent13-1 (day13/load-firewall (slurp "resources/advent13.example.txt")))))))
+    #_(is (= 24 (day13/advent13-1 (day13/load-firewall (slurp "resources/advent13.example.txt")))))))
 
 (deftest advent14
   (testing "diskimage"
@@ -241,11 +241,27 @@
   (testing "binary representation"
     (is (= "00000000000100001010101101100111" (day15/format-int 32 (first (day15/gen-a 65)))))
     (is (= "00011001101010101101001100110111" (day15/format-int 32 (first (day15/gen-b 8921))))))
-
   (testing "binary last 16"
-    (is (= 1   (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 5 0)))
-    #_(is (= 588 (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 40000000 0)))))
+    (is (= 1  (count (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 5 0))))
+    #_(is (= 588 (count (day15/judge (day15/gen-a 65) (day15/gen-b 8921) 40000000 0))))
+    #_(is (= 638 (count (day15/judge (day15/gen-a 289) (day15/gen-b 629) 40000000 0)))))
+  (testing "picky generators"
+    (is (= [1352636452 1992081072 530830436 1980017072 740335192] 
+           (take 5 (filter #(= 0 (rem % 4))  (day15/gen-a 65))))
+        (= [1233683848    862516352   1159784568   1616057672   412269392]
+           (take 5 (filter #(= 0 (mod % 8))  (day15/gen-b 8921)))))
+    #_(is (= 309 (count (day15/judge
+                         (filter #(= 0 (rem % 4)) (day15/gen-a 65))
+                         (filter #(= 0 (mod % 8)) (day15/gen-b 8921))
+                         5000000 0))))
+    #_(is (= 343 (count (day15/judge
+                         (filter #(= 0 (rem % 4)) (day15/gen-a 289))
+                         (filter #(= 0 (mod % 8)) (day15/gen-b 629))
+                         5000000 0))))))
 
+(deftest advent16
+  (testing "dance moves"
+    (is (= [\b \a \e \d \c] (day16/dance (day16/generate-dancers 5) (day16/parse-moves (slurp "resources/advent16.example.txt")))))))
 
 (deftest advent21
  (testing "similarity"
