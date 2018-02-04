@@ -10,8 +10,7 @@
   (->> moves
    s/trim
    (#(s/split % #","))
-   (map #(rest (re-matches #"(.)(.)(?:/(.))?" %)))))
-
+   (map #(rest (re-matches #"(.)(..?)(?:/(..?))?" %)))))
 
 (defn spin [dancers move]
   (let [spin-len     (bigint (second move))
@@ -23,10 +22,8 @@
         dancer-2 (bigint (nth move 2))]
     (assoc dancers dancer-1 (nth dancers dancer-2) dancer-2 (nth dancers dancer-1))))
 (defn partner [dancers move]
-  (println dancers move (nth move 1) (nth move 2))
-  (let [dancer-1 (.indexOf dancers (chars (nth move 1)))
-        dancer-2 (.indexOf dancers (chars (nth move 2)))]
-    (println dancer-1 dancer-2)
+  (let [dancer-1 (.indexOf dancers (first (seq (char-array (nth move 1)))))
+        dancer-2 (.indexOf dancers (first (seq (char-array (nth move 2)))))]
     (assoc dancers dancer-1 (nth dancers dancer-2) dancer-2 (nth dancers dancer-1))))
 
 (def move-mapper
@@ -34,7 +31,7 @@
    :x exchange
    :p partner})
 
-(defn dance [dancers moves]
+(defn dance [moves dancers]
   (if  (< 0 (count moves))
-       (recur   (((keyword (first (first moves))) move-mapper) dancers (first moves)) (rest moves))
-       dancers))
+    (recur (rest moves) (((keyword (first (first moves))) move-mapper) dancers (first moves)))
+    dancers))

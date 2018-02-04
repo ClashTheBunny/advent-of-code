@@ -6,9 +6,20 @@
   (partition 3 4 (map #(if (= % "#") 1 0) (s/split art #""))))
 
 (defn normalize [art]
-  (println art)
+  (pp/pprint (parse art))
+  (println (map (partial reduce +) (parse art)))
+
+  (pp/pprint (apply map vector (parse art)))
   (println (map (partial reduce +) (apply map vector (parse art))))
-  (println (map (partial reduce +) (parse art))))
+
+  (pp/pprint (apply map vector (apply map vector (parse art))))
+  (println (map (partial reduce +) (apply map vector (apply map vector (parse art)))))
+
+  (pp/pprint (apply map vector (apply map vector (apply map vector (parse art)))))
+  (println (map (partial reduce +) (apply map vector (apply map vector (apply map vector (parse art))))))
+
+  (println "")
+  art)
 
 (defn parse-rules [rule-string]
   (pp/pprint rule-string)

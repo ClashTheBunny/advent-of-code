@@ -56,12 +56,12 @@
   (testing "example"
      #_(is (= 18 (day02/advent2-1 "5\t1\t9\t5\n7\t5\t3\n2\t4\t6\t8"))))
   (testing "final"
-     #_(is (= 54426 (day02/advent2-1 (slurp "resources/advent2-1.txt"))))))
+     #_(is (= 54426 (day02/advent2-1 (slurp "resources/2017/advent2-1.txt"))))))
 
 (deftest adven2-2
   (testing "example"
      #_(is (= 9 (day02/advent2-2 "5 9 2 8\n9 4 7 3\n3 8 6 5")))
-     #_(is (= 333 (day02/advent2-2 (slurp "resources/advent2-1.txt"))))))
+     #_(is (= 333 (day02/advent2-2 (slurp "resources/2017/advent2-1.txt"))))))
 
 (deftest adven3-1
   (testing "square"
@@ -86,7 +86,7 @@
     #_(is (= true (day04/advent4-1 "aa bb cc dd ee")))
     #_(is (= false (day04/advent4-1 "aa bb cc dd aa")))
     #_(is (= true (day04/advent4-1 "aa bb cc dd aaa")))
-    #_(is (= 337  (count (filter (partial = true) (map day04/advent4-1 (s/split-lines (slurp "resources/advent4-1.txt")))))))))
+    #_(is (= 337  (count (filter (partial = true) (map day04/advent4-1 (s/split-lines (slurp "resources/2017/advent4-1.txt")))))))))
 
 (deftest adven4-2
   (testing "no anagrams"
@@ -95,60 +95,60 @@
     #_(is (= true (day04/advent4-2 "a ab abc abd abf abj")))
     #_(is (= true (day04/advent4-2 "iiii oiii ooii oooi oooo")))
     #_(is (= false (day04/advent4-2 "oiii ioii iioi iiio")))
-    #_(is (= 231  (count (filter (partial = true) (map day04/advent4-2 (s/split-lines (slurp "resources/advent4-1.txt")))))))))
+    #_(is (= 231  (count (filter (partial = true) (map day04/advent4-2 (s/split-lines (slurp "resources/2017/advent4-1.txt")))))))))
 
 (deftest adven5-1
   (testing "instruction maze"
     #_(is (= 5 (day05/advent5-1 "0\n3\n0\n1\n-3")))
-    #_(is (= 351282 (day05/advent5-1 (slurp "resources/advent5-1.txt"))))))
+    #_(is (= 351282 (day05/advent5-1 (slurp "resources/2017/advent5-1.txt"))))))
 
 (deftest adven5-2
   (testing "instruction maze"
     #_(is (= 10 (day05/advent5-2 "0\n3\n0\n1\n-3")))
-    #_(is (= 24568703 (day05/advent5-2 (slurp "resources/advent5-1.txt"))))))
+    #_(is (= 24568703 (day05/advent5-2 (slurp "resources/2017/advent5-1.txt"))))))
 
 (deftest adven6-1
   (testing "memory redistribution"
-   #_(is (= 5042 (first (day06/advent6-1 (slurp "resources/advent6-1.txt")))))
+   #_(is (= 5042 (first (day06/advent6-1 (slurp "resources/2017/advent6-1.txt")))))
    #_(is (= 5 (first (day06/advent6-1 "0\t2\t7\t0"))))))
 
 (deftest adven6-2
   (testing "memory redistribution"
-   #_(is (= 1086 (second (day06/advent6-1 (slurp "resources/advent6-1.txt")))))
+   #_(is (= 1086 (second (day06/advent6-1 (slurp "resources/2017/advent6-1.txt")))))
    #_(is (= 4 (second (day06/advent6-1 "0\t2\t7\t0"))))))
 
 (deftest adven7
   (testing "stack part 1"
-    #_(is (= "tknk" (day07/advent7-1 (slurp "resources/advent7-1.example.txt"))))
-    #_(is (= "cyrupz" (day07/advent7-1 (slurp "resources/advent7-1.txt"))))
-    #_(is (= "taylor" (day07/advent7-1 (slurp "resources/day7.input")))))
+    #_(is (= "tknk" (day07/advent7-1 (slurp "resources/2017/advent7-1.example.txt"))))
+    #_(is (= "cyrupz" (day07/advent7-1 (slurp "resources/2017/advent7-1.txt"))))
+    #_(is (= "taylor" (day07/advent7-1 (slurp "resources/2017/day7.input")))))
 
   (testing "stack part 2 - weight"
-    #_(is (= 60 (day07/advent7-2 (slurp "resources/advent7-1.example.txt"))))
-    #_(is (= "tknk" (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
-    #_(is (< 485 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
-    #_(is (= 193 (day07/advent7-2 (slurp "resources/advent7-1.txt"))))
-    #_(is (= "taylor" (day07/advent7-2 (slurp "resources/day7.input"))))))
+    #_(is (= 60 (day07/advent7-2 (slurp "resources/2017/advent7-1.example.txt"))))
+    #_(is (= "tknk" (day07/advent7-2 (slurp "resources/2017/advent7-1.txt"))))
+    #_(is (< 485 (day07/advent7-2 (slurp "resources/2017/advent7-1.txt"))))
+    #_(is (= 193 (day07/advent7-2 (slurp "resources/2017/advent7-1.txt"))))
+    #_(is (= "taylor" (day07/advent7-2 (slurp "resources/2017/day7.input"))))))
 
 (deftest advent8
   (testing "largest value after execution"
-    #_(is (= 1 (day08/advent8-1 (slurp "resources/advent8.example.txt"))))
-    #_(is (= 5946 (day08/advent8-1 (slurp "resources/advent8.txt")))))
+    #_(is (= 1 (day08/advent8-1 (slurp "resources/2017/advent8.example.txt"))))
+    #_(is (= 5946 (day08/advent8-1 (slurp "resources/2017/advent8.txt")))))
   (testing "largest value during execution"
-    #_(is (= 10 (day08/advent8-2 (slurp "resources/advent8.example.txt"))))
-    #_(is (= 6026N (day08/advent8-2 (slurp "resources/advent8.txt"))))))
+    #_(is (= 10 (day08/advent8-2 (slurp "resources/2017/advent8.example.txt"))))
+    #_(is (= 6026N (day08/advent8-2 (slurp "resources/2017/advent8.txt"))))))
 
 (deftest advent9
   (testing "garbage deletion"
-    #_(is (= "" (s/trim (day09/garbage-deletion (slurp "resources/advent9.example.garbage.txt"))))))
+    #_(is (= "" (s/trim (day09/garbage-deletion (slurp "resources/2017/advent9.example.garbage.txt"))))))
   (testing "group counting"
-    #_(is (= [1 3 3 6 1 1 5 2] (map day09/count-groups (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.example.whole-streams.txt")))))))
+    #_(is (= [1 3 3 6 1 1 5 2] (map day09/count-groups (s/split-lines (day09/garbage-deletion (slurp "resources/2017/advent9.example.whole-streams.txt")))))))
   (testing "group scoreing"
-    #_(is (= '(1 6 5 16 1 9 9 3) (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.example.scores.txt"))))))
-    #_(is (= 13154 (first (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/advent9.txt"))))))))
+    #_(is (= '(1 6 5 16 1 9 9 3) (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/2017/advent9.example.scores.txt"))))))
+    #_(is (= 13154 (first (map day09/score (s/split-lines (day09/garbage-deletion (slurp "resources/2017/advent9.txt"))))))))
   (testing "count garbage"
-    #_(is (> 7825 (:garbage-deleted (day09/garbage-deletion-with-count (slurp "resources/advent9.txt")))))
-    #_(is (= 6369 (:garbage-deleted (day09/garbage-deletion-with-count (slurp "resources/advent9.txt")))))
+    #_(is (> 7825 (:garbage-deleted (day09/garbage-deletion-with-count (slurp "resources/2017/advent9.txt")))))
+    #_(is (= 6369 (:garbage-deleted (day09/garbage-deletion-with-count (slurp "resources/2017/advent9.txt")))))
     #_(is (= 0 (:garbage-deleted (day09/garbage-deletion-with-count "<>"))))))
 
 (defn bhauman-reverse-section [x length pos]
@@ -182,11 +182,11 @@
              [(day10/reverse-section   random-list random-len random-pos) random-list random-len random-pos]))))
   (testing "short example multipy first two after hash"
     #_(is (= 12 (reduce * (take 2 (day10/knot-hash 5 "3,4,1,5")))))
-    #_(is (= 256 (count (set (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    #_(is (< 12180 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    #_(is (< 38220 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    #_(is (> 63252 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt")))))))
-    #_(is (= 48705 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/advent10.txt"))))))))
+    #_(is (= 256 (count (set (day10/knot-hash 256 (s/trim (slurp "resources/2017/advent10.txt")))))))
+    #_(is (< 12180 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/2017/advent10.txt")))))))
+    #_(is (< 38220 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/2017/advent10.txt")))))))
+    #_(is (> 63252 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/2017/advent10.txt")))))))
+    #_(is (= 48705 (reduce * (take 2 (day10/knot-hash 256 (s/trim (slurp "resources/2017/advent10.txt"))))))))
   (testing "new input"
     #_(is (= [49,44,50,44,51] (day10/parse-input "1,2,3")))
     #_(is (= 64 (day10/xor-bytes [65 27 9 1 4 3 40 50 91 7 6 0 2 5 68 22])))
@@ -195,7 +195,7 @@
     #_(is (= "33efeb34ea91902bb2f59c9920caa6cd" (bytes-to-string (day10/multi-round-knot-hash 64 "AoC 2017"))))
     #_(is (= "3efbe78a8d82f29979031a4aa0b16a9d" (bytes-to-string (day10/multi-round-knot-hash 64 "1,2,3"))))
     #_(is (= "63960835bcdc130f0b66d7ff4f6a5a8e" (bytes-to-string (day10/multi-round-knot-hash 64 "1,2,4"))))
-    #_(is (= "1c46642b6f2bc21db2a2149d0aeeae5d" (bytes-to-string (day10/multi-round-knot-hash 64 (s/trim (slurp "resources/advent10.txt"))))))))
+    #_(is (= "1c46642b6f2bc21db2a2149d0aeeae5d" (bytes-to-string (day10/multi-round-knot-hash 64 (s/trim (slurp "resources/2017/advent10.txt"))))))))
 
 (deftest adven11
   (testing "count-steps"
@@ -203,25 +203,25 @@
     #_(is (= 0 (day11/advent11-1 (day11/parse-path "ne,ne,sw,sw"))))
     #_(is (= 2 (day11/advent11-1 (day11/parse-path "ne,ne,s,s"))))
     #_(is (= 3 (day11/advent11-1 (day11/parse-path "se,sw,se,sw,sw"))))
-    #_(is (= 685 (day11/advent11-1 (day11/parse-path (slurp "resources/advent11.txt"))))))
+    #_(is (= 685 (day11/advent11-1 (day11/parse-path (slurp "resources/2017/advent11.txt"))))))
   (testing "find farthest"
     #_(is (= 3 (day11/advent11-2 (day11/parse-path "ne,ne,ne"))))
     #_(is (= 2 (day11/advent11-2 (day11/parse-path "ne,ne,sw,sw"))))
     #_(is (= 2 (day11/advent11-2 (day11/parse-path "ne,ne,s,s"))))
     #_(is (= 3 (day11/advent11-2 (day11/parse-path "se,sw,se,sw,sw"))))
-    #_(is (= 1457 (day11/advent11-2 (day11/parse-path (slurp "resources/advent11.txt")))))))
+    #_(is (= 1457 (day11/advent11-2 (day11/parse-path (slurp "resources/2017/advent11.txt")))))))
 
 (deftest adven12-1
   (testing "connectedness"
-    #_(is (= 6 (day12/advent12-1 (day12/load-pipes (slurp "resources/advent12.example.txt")))))
-    #_(is (= 1500 (day12/advent12-1 (day12/load-pipes (slurp "resources/advent12.txt"))))))
+    #_(is (= 6 (day12/advent12-1 (day12/load-pipes (slurp "resources/2017/advent12.example.txt")))))
+    #_(is (= 1500 (day12/advent12-1 (day12/load-pipes (slurp "resources/2017/advent12.txt"))))))
   (testing "groups"
-    #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/advent12.example.txt")))))
-    #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/advent12.txt")))))))
+    #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/2017/advent12.example.txt")))))
+    #_(is (= 2 (day12/advent12-2 (day12/load-pipes (slurp "resources/2017/advent12.txt")))))))
 
 (deftest advent13
   (testing "firewall cost"
-    #_(is (= 24 (day13/advent13-1 (day13/load-firewall (slurp "resources/advent13.example.txt")))))))
+    #_(is (= 24 (day13/advent13-1 (day13/load-firewall (slurp "resources/2017/advent13.example.txt")))))))
 
 (deftest advent14
   (testing "diskimage"
@@ -261,27 +261,42 @@
 
 (deftest advent16
   (testing "dance moves"
-    (is (= [\b \a \e \d \c] (day16/dance (day16/generate-dancers 5) (day16/parse-moves (slurp "resources/advent16.example.txt")))))))
+    #_(is (= [\b \a \e \d \c]
+           (day16/dance (day16/parse-moves (slurp "resources/2017/advent16.example.txt"))
+                        (day16/generate-dancers 5))))
+    #_(is (= [\c \g \p \f \h \d \n \a \m \b \e \k \j \i \o \l]
+           (day16/dance (day16/parse-moves (slurp "resources/2017/advent16.txt"))
+                        (day16/generate-dancers 16))))
+    #_(is (= [\c \e \a \d \b]
+           (nth (iterate
+                 (partial day16/dance (day16/parse-moves (slurp "resources/2017/advent16.example.txt")))
+                 (day16/generate-dancers 5))
+                2)))
+    #_(is (= [\c \g \p \f \h \d \n \a \m \b \e \k \j \i \o \l]
+           (nth (iterate
+                  (partial day16/dance (day16/parse-moves (slurp "resources/2017/advent16.txt")))
+                  (day16/generate-dancers 16))
+                1000000000N)))))
 
 (deftest advent21
  (testing "similarity"
     #_(is (= [[ 0 1 0][0 0 1][1 1 1]] (day21/parse ".#./..#/###")))
     #_(is (= #{".#./..#/###"} (into #{} (mapv day21/normalize [".#./#../###" "#../#.#/##." "###/..#/.#." ".#./..#/###"])))))
  (testing "example-rules"
-    #_(is (= "##.##./#..#../....../##.##./#..#../......" (day21/generate (slurp "resources/advent21.example.txt") ".#./..#/###" 2)))
+    #_(is (= "##.##./#..#../....../##.##./#..#../......" (day21/generate (slurp "resources/2017/advent21.example.txt") ".#./..#/###" 2)))
     #_(is (= 12 (day21/count-pixels "##.##./#..#../....../##.##./#..#../......")))
-    #_(is (= 12 (day21/count-pixels (day21/generate (day21/parse-rules (slurp "resources/advent21.example.txt")) ".#./..#/###" 2))))))
+    #_(is (= 12 (day21/count-pixels (day21/generate (day21/parse-rules (slurp "resources/2017/advent21.example.txt")) ".#./..#/###" 2))))))
 
 (deftest advent24
   (testing "strongest"
-    #_(is (= 31 (day24/strongest (day24/build-bridges (slurp "resources/advent24.example.txt")))))
-    #_(is (= 1695 (day24/strongest (day24/build-bridges (slurp "resources/advent24.txt"))))))
+    #_(is (= 31 (day24/strongest (day24/build-bridges (slurp "resources/2017/advent24.example.txt")))))
+    #_(is (= 1695 (day24/strongest (day24/build-bridges (slurp "resources/2017/advent24.txt"))))))
   (testing "strongest-longest"
-    #_(is (= 19 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.example.txt")))))
-    #_(is (= 1673 (day24/strongest-longest (day24/build-bridges (slurp "resources/advent24.txt")))))))
+    #_(is (= 19 (day24/strongest-longest (day24/build-bridges (slurp "resources/2017/advent24.example.txt")))))
+    #_(is (= 1673 (day24/strongest-longest (day24/build-bridges (slurp "resources/2017/advent24.txt")))))))
     ; had to crank up :jvm-opts to ["-Xmx8g" "-server"]
 
 (deftest advent25
   (testing "checksum"
-    #_(is (= 3 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/advent25.example.txt"))))))
-    #_(is (= 3745 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/advent25.txt"))))))))
+    #_(is (= 3 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/2017/advent25.example.txt"))))))
+    #_(is (= 3745 (day25/diagnostic-checksum (day25/run-computer (day25/parse-computer (slurp "resources/2017/advent25.txt"))))))))

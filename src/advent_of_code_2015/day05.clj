@@ -1,0 +1,4 @@
+(ns advent-of-code-2015.day05
+  (:require [clojure.string :as s]
+            [clojure.pprint :as pp]))
+
