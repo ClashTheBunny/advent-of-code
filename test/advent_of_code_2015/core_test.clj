@@ -51,5 +51,5 @@
 
 (deftest advent03
   (testing "directions"
-    (is (= 2 (day03/count-houses (day03/visit-houses ">" [0 0]))))
+    (is (= 2 (day03/count-houses (day03/visit-houses ">"    [0 0]))))
     (is (= 4 (day03/count-houses (day03/visit-houses "^>v<" [0 0]))))))

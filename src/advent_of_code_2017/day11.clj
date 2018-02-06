@@ -2,7 +2,7 @@
   (:require [clojure.string :as s]
             [clojure.pprint :as pp]
             [clojure.walk :as w]))
-            
+
 (deftype hex [^Integer north-south
               ^Integer northwest-southeast
               ^Integer northeast-southwest])
