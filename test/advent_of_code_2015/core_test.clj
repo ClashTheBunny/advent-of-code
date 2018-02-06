@@ -39,4 +39,17 @@
 (deftest advent02
   (testing "paper requirements"
     (is (= 58 (day02/calculate-required-area "2x3x4")))
-    (is (= 42 (day02/calculate-required-area "1x1x10")))))
+    (is (= 43 (day02/calculate-required-area "1x1x10"))))
+  (testing "multiple boxes"
+    (is (= 101 (reduce + (map day02/calculate-required-area (s/split-lines "2x3x4\n1x1x10")))))
+    #_(is (= 1586300 (reduce + (map day02/calculate-required-area (day02/import-boxes "resources/2015/advent02.txt"))))))
+  (testing "ribbon length"
+    (is (= 34 (day02/calculate-total-length "2x3x4")))
+    (is (= 14 (day02/calculate-total-length "1x1x10")))
+    (is (= 48 (reduce + (map day02/calculate-total-length (s/split-lines "2x3x4\n1x1x10")))))
+    #_(is (= 483737498 (reduce + (map day02/calculate-total-length (day02/import-boxes "resources/2015/advent02.txt")))))))
+
+(deftest advent03
+  (testing "directions"
+    (is (= 2 (day03/count-houses (day03/visit-houses ">" [0 0]))))
+    (is (= 4 (day03/count-houses (day03/visit-houses "^>v<" [0 0]))))))
