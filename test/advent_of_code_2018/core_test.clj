@@ -1,0 +1,43 @@
+(ns advent-of-code-2018.core-test
+  (:require [clojure.test :refer :all]
+            [clojure.string :as s]
+            [clojure.core.reducers :as r]
+            [advent-of-code-2018.day01 :as day01]))
+            ;; [advent-of-code-2018.day02 :as day02]
+            ;; [advent-of-code-2018.day03 :as day03]
+            ;; [advent-of-code-2018.day04 :as day04]
+            ;; [advent-of-code-2018.day05 :as day05]
+            ;; [advent-of-code-2018.day06 :as day06]
+            ;; [advent-of-code-2018.day07 :as day07]
+            ;; [advent-of-code-2018.day08 :as day08]
+            ;; [advent-of-code-2018.day09 :as day09]
+            ;; [advent-of-code-2018.day10 :as day10]
+            ;; [advent-of-code-2018.day11 :as day11]
+            ;; [advent-of-code-2018.day12 :as day12]
+            ;; [advent-of-code-2018.day13 :as day13]
+            ;; [advent-of-code-2018.day14 :as day14]
+            ;; [advent-of-code-2018.day15 :as day15]
+            ;; [advent-of-code-2018.day16 :as day16]
+            ;; [advent-of-code-2018.day17 :as day17]
+            ;; [advent-of-code-2018.day18 :as day18]
+            ;; [advent-of-code-2018.day19 :as day19]
+            ;; [advent-of-code-2018.day20 :as day20]
+            ;; [advent-of-code-2018.day21 :as day21]
+            ;; [advent-of-code-2018.day25 :as day25]))
+
+(deftest advent01
+  (testing "sum"
+    (is (= 493 (day01/sum-freqs (day01/parse-freqs (slurp "resources/2018/day01.txt"))))))
+  (testing "reach-same"
+    (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
+    (is (= 10 (day01/repeat-freq? (day01/parse-freqs "+3\n+3\n+4\n-2\n-4"))))
+    (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
+    (is (= 14 (day01/repeat-freq? (day01/parse-freqs "+7\n+7\n-2\n-7\n-4"))))
+    (is (= 5 (day01/repeat-freq? (day01/parse-freqs "-6\n+3\n+8\n+5\n-6"))))
+    (is (= 0 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
+
+(comment
+
+  (require '[clojure.test :refer [run-tests]])
+  (require 'advent-of-code-2018.core-test)
+  (run-tests 'advent-of-code-2018.core-test))

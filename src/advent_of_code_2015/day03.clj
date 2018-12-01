@@ -1,8 +1,8 @@
 (ns advent-of-code-2015.day03
   (:require [clojure.string :as s]
-            [clojure.pprint :as pp]
-            [uncomplicate.neanderthal.core   :as c]
-            [uncomplicate.neanderthal.native :as n]))
+            [clojure.pprint :as pp]))
+            ;; [uncomplicate.neanderthal.core   :as c]
+            ;; [uncomplicate.neanderthal.native :as n]))
 
 (def direction-map
   {">" [ 1  0]
@@ -32,19 +32,12 @@
 (def houses (atom {{:x 0 :y 0} 1}))
 
 (defn visit-houses
- ([map ^cord location]
-  ;; We create two matrices...
-  (def a (n/dge 2 3 [1 2 3 4 5 6]))
-  (def b (n/dge 3 2 [1 3 5 7 9 11]))
-  ;; ... and multiply them
-  (c/mm a b)
-  (println (type location))
-  (let [parsed-map   (parse-map map)
+ ([map location]
+  (let [location     (cord. (first location) (second location))
+        parsed-map   (parse-map map)
         new-location (first parsed-map)]
-    (println new-location)
-    new-location)
-  ([map ^PersistentVector location]
-   (println location))))
+    (println map parsed-map new-location)
+    new-location)))
 
 (defn count-houses [visited-houses]
   (println visited-houses)
