@@ -7,14 +7,12 @@
 (defn sum-freqs [freqs]
   (reduce + freqs))
 
-(defn reductio-adsurdum [freqs]
-   (reductions #(if (number? %1)
-                  %1
-                  (if (contains? %1 %2)
-                    %2
-                    (conj %1 %2)))
+(defn reductio-ad-absurdum [freqs]
+   (reductions #(if (contains? %1 %2)
+                  (reduced %2)
+                  (conj %1 %2))
                #{0}
                (reductions + (cycle freqs))))
 
 (defn repeat-freq? [freqs]
-  (first (drop-while (comp not number?) (reductio-adsurdum freqs))))
+  (first (drop-while (comp not number?) (reductio-ad-absurdum freqs))))
