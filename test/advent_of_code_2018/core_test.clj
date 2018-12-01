@@ -34,7 +34,7 @@
     (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
     (is (= 14 (day01/repeat-freq? (day01/parse-freqs "+7\n+7\n-2\n-7\n-4"))))
     (is (= 5 (day01/repeat-freq? (day01/parse-freqs "-6\n+3\n+8\n+5\n-6"))))
-    (is (= 0 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
+    (is (= 413 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
 
 (comment
 
