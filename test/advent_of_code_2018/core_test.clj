@@ -2,8 +2,8 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2018.day01 :as day01]))
-            ;; [advent-of-code-2018.day02 :as day02]
+            [advent-of-code-2018.day01 :as day01]
+            [advent-of-code-2018.day02 :as day02]))
             ;; [advent-of-code-2018.day03 :as day03]
             ;; [advent-of-code-2018.day04 :as day04]
             ;; [advent-of-code-2018.day05 :as day05]
@@ -36,6 +36,19 @@
     (is (= 5 (day01/repeat-freq? (day01/parse-freqs "-6\n+3\n+8\n+5\n-6"))))
     (is (= 413 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
 
+(deftest advent02
+  (testing "box-checksum"
+    (is (= 12 (day02/checksum-boxids (day02/parse-boxids "abcdef\nbababc\nabbcde\nabcccd\naabcdd\nabcdee\nababab"))))
+    (is (= 7688 (day02/checksum-boxids (day02/parse-boxids (slurp "resources/2018/day02.txt"))))))
+  (testing "box-difference"
+    (is (= "fgij" (day02/diff-similar (day02/find-similar (day02/parse-boxids "abcde
+                                                                              fghij
+                                                                              klmno
+                                                                              pqrst
+                                                                              fguij
+                                                                              axcye
+                                                                              wvxyz")))))
+    (is (= "lsrivmotzbdxpkxnaqmuwcchj" (day02/diff-similar (day02/find-similar (day02/parse-boxids (slurp "resources/2018/day02.txt")))))))) 
 (comment
 
   (require '[clojure.test :refer [run-tests]])
