@@ -60,7 +60,7 @@
     (is (= 3 (day03/find-nonoverlap (day03/parse-claims "#1 @ 1,3: 4x4
                                                          #2 @ 3,1: 4x4
                                                          #3 @ 5,5: 2x2"))))
-    (is (= 3 (day03/find-nonoverlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
+    (is (= 877 (day03/find-nonoverlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
 
 
 (comment
