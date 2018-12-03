@@ -3,8 +3,8 @@
             [clojure.string :as s]
             [clojure.core.reducers :as r]
             [advent-of-code-2018.day01 :as day01]
-            [advent-of-code-2018.day02 :as day02]))
-            ;; [advent-of-code-2018.day03 :as day03]
+            [advent-of-code-2018.day02 :as day02]
+            [advent-of-code-2018.day03 :as day03]))
             ;; [advent-of-code-2018.day04 :as day04]
             ;; [advent-of-code-2018.day05 :as day05]
             ;; [advent-of-code-2018.day06 :as day06]
@@ -49,6 +49,14 @@
                                                                               axcye
                                                                               wvxyz")))))
     (is (= "lsrivmotzbdxpkxnaqmuwcchj" (day02/diff-similar (day02/find-similar (day02/parse-boxids (slurp "resources/2018/day02.txt")))))))) 
+
+(deftest advent03
+  (testing "overlap"
+    (is (= 4 (day03/find-overlap (day03/parse-claims "#1 @ 1,3: 4x4
+                                 #2 @ 3,1: 4x4
+                                 #3 @ 5,5: 2x2"))))
+    #_(is (= 4 (day03/find-overlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
+
 (comment
 
   (require '[clojure.test :refer [run-tests]])
