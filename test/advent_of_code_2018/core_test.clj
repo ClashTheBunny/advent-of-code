@@ -4,8 +4,8 @@
             [clojure.core.reducers :as r]
             [advent-of-code-2018.day01 :as day01]
             [advent-of-code-2018.day02 :as day02]
-            [advent-of-code-2018.day03 :as day03]))
-            ;; [advent-of-code-2018.day04 :as day04]
+            [advent-of-code-2018.day03 :as day03]
+            [advent-of-code-2018.day04 :as day04]))
             ;; [advent-of-code-2018.day05 :as day05]
             ;; [advent-of-code-2018.day06 :as day06]
             ;; [advent-of-code-2018.day07 :as day07]
@@ -25,42 +25,58 @@
             ;; [advent-of-code-2018.day21 :as day21]
             ;; [advent-of-code-2018.day25 :as day25]))
 
-(deftest advent01
-  (testing "sum"
-    (is (= 493 (day01/sum-freqs (day01/parse-freqs (slurp "resources/2018/day01.txt"))))))
-  (testing "reach-same"
-    (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
-    (is (= 10 (day01/repeat-freq? (day01/parse-freqs "+3\n+3\n+4\n-2\n-4"))))
-    (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
-    (is (= 14 (day01/repeat-freq? (day01/parse-freqs "+7\n+7\n-2\n-7\n-4"))))
-    (is (= 5 (day01/repeat-freq? (day01/parse-freqs "-6\n+3\n+8\n+5\n-6"))))
-    (is (= 413 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
+#_(deftest advent01
+    (testing "sum"
+      (is (= 493 (day01/sum-freqs (day01/parse-freqs (slurp "resources/2018/day01.txt"))))))
+    (testing "reach-same"
+      (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
+      (is (= 10 (day01/repeat-freq? (day01/parse-freqs "+3\n+3\n+4\n-2\n-4"))))
+      (is (= 0 (day01/repeat-freq? (day01/parse-freqs "+1\n-1"))))
+      (is (= 14 (day01/repeat-freq? (day01/parse-freqs "+7\n+7\n-2\n-7\n-4"))))
+      (is (= 5 (day01/repeat-freq? (day01/parse-freqs "-6\n+3\n+8\n+5\n-6"))))
+      (is (= 413 (day01/repeat-freq? (day01/parse-freqs (slurp "resources/2018/day01.txt")))))))
 
-(deftest advent02
-  (testing "box-checksum"
-    (is (= 12 (day02/checksum-boxids (day02/parse-boxids "abcdef\nbababc\nabbcde\nabcccd\naabcdd\nabcdee\nababab"))))
-    (is (= 7688 (day02/checksum-boxids (day02/parse-boxids (slurp "resources/2018/day02.txt"))))))
-  (testing "box-difference"
-    (is (= "fgij" (day02/diff-similar (day02/find-similar (day02/parse-boxids "abcde
+#_(deftest advent02
+    (testing "box-checksum"
+      (is (= 12 (day02/checksum-boxids (day02/parse-boxids "abcdef\nbababc\nabbcde\nabcccd\naabcdd\nabcdee\nababab"))))
+      (is (= 7688 (day02/checksum-boxids (day02/parse-boxids (slurp "resources/2018/day02.txt"))))))
+    (testing "box-difference"
+      (is (= "fgij" (day02/diff-similar (day02/find-similar (day02/parse-boxids "abcde
                                                                               fghij
                                                                               klmno
                                                                               pqrst
                                                                               fguij
                                                                               axcye
                                                                               wvxyz")))))
-    (is (= "lsrivmotzbdxpkxnaqmuwcchj" (day02/diff-similar (day02/find-similar (day02/parse-boxids (slurp "resources/2018/day02.txt")))))))) 
+      (is (= "lsrivmotzbdxpkxnaqmuwcchj" (day02/diff-similar (day02/find-similar (day02/parse-boxids (slurp "resources/2018/day02.txt")))))))) 
 
-(deftest advent03
-  (testing "overlap"
-    (is (= 4 (day03/find-overlap (day03/parse-claims "#1 @ 1,3: 4x4
+#_(deftest advent03
+    (testing "overlap"
+      (is (= 4 (day03/find-overlap (day03/parse-claims "#1 @ 1,3: 4x4
                                  #2 @ 3,1: 4x4
                                  #3 @ 5,5: 2x2"))))
-    (is (= 114946 (day03/find-overlap (day03/parse-claims (slurp "resources/2018/day03.txt"))))))
-  (testing "non-overlap"
-    (is (= 3 (day03/find-nonoverlap (day03/parse-claims "#1 @ 1,3: 4x4
+      (is (= 114946 (day03/find-overlap (day03/parse-claims (slurp "resources/2018/day03.txt"))))))
+    (testing "non-overlap"
+      (is (= 3 (day03/find-nonoverlap (day03/parse-claims "#1 @ 1,3: 4x4
                                                          #2 @ 3,1: 4x4
                                                          #3 @ 5,5: 2x2"))))
-    (is (= 877 (day03/find-nonoverlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
+      (is (= 877 (day03/find-nonoverlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
+
+(deftest advent04
+  (testing "longest-sleep"
+     (is (= 10 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
+     (is (= 727 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
+  (testing "most sleepy time for longest sleeper"
+     (is (= 240 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
+     (is (= 21083 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
+  (testing "regular-sleeper"
+    (is (= 99 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt")))))))
+    (is (= 1657 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))))))
+  (testing "regular-sleeper-minute"
+    (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))]
+      (is (= 4455 (* (key guard-data) (first (val guard-data)))))) 
+    (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))]
+      (is (= 53024 (* (key guard-data) (first (val guard-data))))))))
 
 
 (comment
