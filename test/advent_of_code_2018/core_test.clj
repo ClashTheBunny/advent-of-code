@@ -78,10 +78,11 @@
       (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))]
         (is (= 53024 (* (key guard-data) (first (val guard-data))))))))
 
-(deftest advent05
+(deftest advent05.1
   (testing "reaction"
-     (is (= 10 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.test.txt")) ""))))
-     (is (= 11310 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.txt")) "")))))
+     (is (= 10 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.test.txt"))))))
+     (is (= 11310 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.txt"))))))))
+(deftest advent05.2
   (testing "reaction"
      (is (= 4 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.test.txt")))))))
      (is (= 6020 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.txt")))))))))

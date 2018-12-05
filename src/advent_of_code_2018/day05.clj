@@ -3,23 +3,25 @@
 
 (defn parse [string]
   (-> string
-      s/trim
-      (s/split #"")))
+      s/trim))
 
-(def last-polymer (atom 0))
+(defn check-letter
+ [result current-letter & args]
+ (println args)
+ (cond
+   (and args (= (first args) (s/lower-case current-letter))) result
+   (= 0 (count result)) [current-letter]
+   (= 32 (Math/abs (- (int (char (last result)))
+                      (int current-letter)))) (butlast result)
+   :else (conj (vec result) current-letter)))
 
-(defn react [checked polymer elim]
-  (cond (= 0 (count polymer)  (- @last-polymer (count checked))) checked
-        (= 0 (count polymer)) (do (reset! last-polymer (count checked)) checked)
-        (= elim (s/lower-case (first polymer))) (recur checked (vec (rest polymer)) elim)
-        (= 0 (count checked)) (recur (vec (first polymer)) (rest polymer) elim)
-        (= (last checked) (first polymer)) (recur (conj (vec checked) (first polymer)) (rest polymer) elim)
-        (= (s/upper-case (last checked)) (s/upper-case (first polymer))) (recur (butlast checked) (rest polymer) elim)
-        :else (recur (conj (vec checked) (first polymer)) (rest polymer) elim)))
+(defn react
+ [checked polymer & args]
+ (reduce #(check-letter %1 %2 (first args)) [] (char-array polymer)))
 
 (defn find-elements [polymer]
-  (into #{} (map s/lower-case (into #{} polymer))))
+ (into #{} (map s/lower-case (into #{} polymer))))
 
 (defn try-elim-elem [polymer]
-  (into {} (for [elem (find-elements polymer)]
-              {elem (count (react [] polymer elem))})))
+ (into {} (for [elem (find-elements polymer)]
+             {elem (count (react [] polymer elem))})))
