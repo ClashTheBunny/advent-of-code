@@ -5,8 +5,8 @@
             [advent-of-code-2018.day01 :as day01]
             [advent-of-code-2018.day02 :as day02]
             [advent-of-code-2018.day03 :as day03]
-            [advent-of-code-2018.day04 :as day04]))
-            ;; [advent-of-code-2018.day05 :as day05]
+            [advent-of-code-2018.day04 :as day04]
+            [advent-of-code-2018.day05 :as day05]))
             ;; [advent-of-code-2018.day06 :as day06]
             ;; [advent-of-code-2018.day07 :as day07]
             ;; [advent-of-code-2018.day08 :as day08]
@@ -62,25 +62,38 @@
                                                          #3 @ 5,5: 2x2"))))
       (is (= 877 (day03/find-nonoverlap (day03/parse-claims (slurp "resources/2018/day03.txt")))))))
 
-(deftest advent04
-  (testing "longest-sleep"
-     (is (= 10 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
-     (is (= 727 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
-  (testing "most sleepy time for longest sleeper"
-     (is (= 240 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
-     (is (= 21083 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
-  (testing "regular-sleeper"
-    (is (= 99 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt")))))))
-    (is (= 1657 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))))))
-  (testing "regular-sleeper-minute"
-    (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))]
-      (is (= 4455 (* (key guard-data) (first (val guard-data)))))) 
-    (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))]
-      (is (= 53024 (* (key guard-data) (first (val guard-data))))))))
+#_(deftest advent04
+    (testing "longest-sleep"
+       (is (= 10 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
+       (is (= 727 (:guard (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
+    (testing "most sleepy time for longest sleeper"
+       (is (= 240 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))))
+       (is (= 21083 (day04/most-asleep (day04/most-hours-asleep (day04/parse-schedule (slurp "resources/2018/day04.txt")))))))
+    (testing "regular-sleeper"
+      (is (= 99 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt")))))))
+      (is (= 1657 (key (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))))))
+    (testing "regular-sleeper-minute"
+      (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.test.txt"))))]
+        (is (= 4455 (* (key guard-data) (first (val guard-data)))))) 
+      (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))]
+        (is (= 53024 (* (key guard-data) (first (val guard-data))))))))
 
+(deftest advent05
+  (testing "reaction"
+     (is (= 10 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.test.txt")) ""))))
+     (is (= 11310 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.txt")) "")))))
+  (testing "reaction"
+     (is (= 4 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.test.txt")))))))
+     (is (= 6020 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.txt")))))))))
 
 (comment
 
-  (require '[clojure.test :refer [run-tests]])
-  (require 'advent-of-code-2018.core-test)
-  (run-tests 'advent-of-code-2018.core-test))
+  (def last-polymer (atom 0))
+
+  (defn react [checked polymer]
+    (cond (= 0 (count polymer)  (- @last-polymer (count checked))) checked
+          (= 0 (count polymer)) (do (reset! last-polymer (count checked)) checked)
+          (= 0 (count checked)) (recur (vec (first polymer)) (rest polymer)))
+    (require '[clojure.test :refer [run-tests]])
+    (require 'advent-of-code-2018.core-test)
+    (run-tests 'advent-of-code-2018.core-test)))
