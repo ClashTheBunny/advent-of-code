@@ -7,6 +7,7 @@
                  [proto-repl "0.3.1"]
                  [org.clojure/math.combinatorics "0.1.4"]
                  [eftest "0.5.3"]
+                 [criterium "0.4.4"]
                  ;; [uncomplicate/neanderthal "0.18.0"
                  ;;   :exclusions [uncomplicate/clojurecuda
                  ;;                org.jcuda/jcuda-natives
