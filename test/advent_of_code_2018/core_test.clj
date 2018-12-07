@@ -6,8 +6,8 @@
             [advent-of-code-2018.day02 :as day02]
             [advent-of-code-2018.day03 :as day03]
             [advent-of-code-2018.day04 :as day04]
-            [advent-of-code-2018.day05 :as day05]))
-            ;; [advent-of-code-2018.day06 :as day06]
+            [advent-of-code-2018.day05 :as day05]
+            [advent-of-code-2018.day06 :as day06]))
             ;; [advent-of-code-2018.day07 :as day07]
             ;; [advent-of-code-2018.day08 :as day08]
             ;; [advent-of-code-2018.day09 :as day09]
@@ -78,23 +78,30 @@
       (let [guard-data (:guard (day04/most-regular-sleeper (day04/parse-schedule (slurp "resources/2018/day04.txt"))))]
         (is (= 53024 (* (key guard-data) (first (val guard-data))))))))
 
-(deftest advent05.1
-  (testing "reaction"
-     (is (= 10      (count (day05/react [] (day05/parse (slurp "resources/2018/day05.test.txt"))))))
-     (is (= 11310 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.txt"))))))))
-(deftest advent05.2
-  (testing "elimination reaction"
-     (is (= 4      (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.test.txt")))))))
-     (is (= 6020 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.txt")))))))))
+#_(deftest advent05.1
+    (testing "reaction"
+       (is (= 10      (count (day05/react [] (day05/parse (slurp "resources/2018/day05.test.txt"))))))
+       (is (= 11310 (count (day05/react [] (day05/parse (slurp "resources/2018/day05.txt"))))))))
+#_(deftest advent05.2
+    (testing "elimination reaction"
+       (is (= 4      (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.test.txt")))))))
+       (is (= 6020 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.txt")))))))))
+
+
+(deftest advent06.1
+  (testing "largest open area"
+    #_(is (= 17 (day06/largest-open-area (slurp "resources/2018/day06.test.txt"))))
+    #_(is (= 4060 (day06/largest-open-area (slurp "resources/2018/day06.txt"))))
+    ; Watch until it stableizes  It's 7, 4060
+    #_(do (use 'advent-of-code-2018.day06 :reload) (largest-open-area (slurp "resources/2018/day06.txt")))))
+(deftest advent06.2
+  (testing "distance to all points"
+    (is (= 30    (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.test.txt"))))
+    (is (= 20609 (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.txt"))))
+    (is (= 16    (day06/distance-to-all-points-within 32 (slurp "resources/2018/day06.test.txt"))))
+    (is (= 36136 (day06/distance-to-all-points-within 10000 (slurp "resources/2018/day06.txt"))))))
 
 (comment
-
-  (def last-polymer (atom 0))
-
-  (defn react [checked polymer]
-    (cond (= 0 (count polymer)  (- @last-polymer (count checked))) checked
-          (= 0 (count polymer)) (do (reset! last-polymer (count checked)) checked)
-          (= 0 (count checked)) (recur (vec (first polymer)) (rest polymer)))
     (require '[clojure.test :refer [run-tests]])
     (require 'advent-of-code-2018.core-test)
-    (run-tests 'advent-of-code-2018.core-test)))
+    (run-tests 'advent-of-code-2018.core-test))
