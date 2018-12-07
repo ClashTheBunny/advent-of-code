@@ -2,13 +2,13 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2018.day01 :as day01]
-            [advent-of-code-2018.day02 :as day02]
-            [advent-of-code-2018.day03 :as day03]
-            [advent-of-code-2018.day04 :as day04]
-            [advent-of-code-2018.day05 :as day05]
-            [advent-of-code-2018.day06 :as day06]))
-            ;; [advent-of-code-2018.day07 :as day07]
+            ;; [advent-of-code-2018.day01 :as day01]
+            ;; [advent-of-code-2018.day02 :as day02]
+            ;; [advent-of-code-2018.day03 :as day03]
+            ;; [advent-of-code-2018.day04 :as day04]
+            ;; [advent-of-code-2018.day05 :as day05]
+            ;; [advent-of-code-2018.day06 :as day06]
+            [advent-of-code-2018.day07 :as day07]))
             ;; [advent-of-code-2018.day08 :as day08]
             ;; [advent-of-code-2018.day09 :as day09]
             ;; [advent-of-code-2018.day10 :as day10]
@@ -88,18 +88,26 @@
        (is (= 6020 (val (apply min-key val (day05/try-elim-elem (day05/parse (slurp "resources/2018/day05.txt")))))))))
 
 
-(deftest advent06.1
-  (testing "largest open area"
-    #_(is (= 17 (day06/largest-open-area (slurp "resources/2018/day06.test.txt"))))
-    #_(is (= 4060 (day06/largest-open-area (slurp "resources/2018/day06.txt"))))
-    ; Watch until it stableizes  It's 7, 4060
-    #_(do (use 'advent-of-code-2018.day06 :reload) (largest-open-area (slurp "resources/2018/day06.txt")))))
-(deftest advent06.2
-  (testing "distance to all points"
-    (is (= 30    (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.test.txt"))))
-    (is (= 20609 (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.txt"))))
-    (is (= 16    (day06/distance-to-all-points-within 32 (slurp "resources/2018/day06.test.txt"))))
-    (is (= 36136 (day06/distance-to-all-points-within 10000 (slurp "resources/2018/day06.txt"))))))
+#_(deftest advent06.1
+    (testing "largest open area"
+      #_(is (= 17 (day06/largest-open-area (slurp "resources/2018/day06.test.txt"))))
+      #_(is (= 4060 (day06/largest-open-area (slurp "resources/2018/day06.txt"))))
+      ; Watch until it stableizes  It's 7, 4060
+      #_(do (use 'advent-of-code-2018.day06 :reload) (largest-open-area (slurp "resources/2018/day06.txt")))))
+#_(deftest advent06.2
+    (testing "distance to all points"
+      (is (= 30    (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.test.txt"))))
+      (is (= 20609 (day06/distance-to-all-points [4 3] (slurp "resources/2018/day06.txt"))))
+      (is (= 16    (day06/distance-to-all-points-within 32 (slurp "resources/2018/day06.test.txt"))))
+      (is (= 36136 (day06/distance-to-all-points-within 10000 (slurp "resources/2018/day06.txt"))))))
+
+(deftest advent07.1
+  (testing ""
+    (is (= "CABDFE" (day07/solve-1 (slurp "resources/2018/day07.test.txt"))))
+    (is (= "ABDCJLFMNVQWHIRKTEUXOZSYPG" (day07/solve-1 (slurp "resources/2018/day07.txt")))))
+  (testing ""
+    (is (= {:string "CABFDE" :timer 15} (day07/solve-2 (slurp "resources/2018/day07.test.txt") 2 0)))
+    (is (= {:string "ABLDNFWMCJVRHQITXKEUZOSYPG" :timer 896} (day07/solve-2 (slurp "resources/2018/day07.txt") 5 60)))))
 
 (comment
     (require '[clojure.test :refer [run-tests]])
