@@ -13,7 +13,7 @@
                  ;;                org.jcuda/jcuda-natives
                  ;;                org.jcuda/jcublas-natives]]
                  ;; [uncomplicate/clojurecl "0.8.0"]
-                 [aysylu/loom "1.0.0"]])
+                 [aysylu/loom "1.0.2"]])
 ;  :plugins [[lein-with-env-vars "0.1.0"]])
 ;  :env-vars {:DYLD_LIBRARY_PATH "/opt/intel/mkl/lib:/opt/intel/lib"})
 
