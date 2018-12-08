@@ -103,11 +103,12 @@
 
 (deftest advent07.1
   (testing ""
-    (is (= "CABDFE" (day07/solve-1 (slurp "resources/2018/day07.test.txt"))))
-    (is (= "ABDCJLFMNVQWHIRKTEUXOZSYPG" (day07/solve-1 (slurp "resources/2018/day07.txt")))))
+    (is (= "CABDFE"  (:string (day07/solve (slurp "resources/2018/day07.test.txt") 1 0))))
+    (is (= "ABDCJLFMNVQWHIRKTEUXOZSYPG" (:string (day07/solve (slurp "resources/2018/day07.txt") 1 0))))))
+(deftest advent07.2
   (testing ""
-    (is (= {:string "CABFDE" :timer 15} (day07/solve-2 (slurp "resources/2018/day07.test.txt") 2 0)))
-    (is (= {:string "ABLDNFWMCJVRHQITXKEUZOSYPG" :timer 896} (day07/solve-2 (slurp "resources/2018/day07.txt") 5 60)))))
+    (is (= {:string "CABFDE" :timer 15} (day07/solve (slurp "resources/2018/day07.test.txt") 2 0)))
+    (is (= {:string "ABLDNFWMCJVRHQITXKEUZOSYPG" :timer 896} (day07/solve (slurp "resources/2018/day07.txt") 5 60)))))
 
 (comment
     (require '[clojure.test :refer [run-tests]])
