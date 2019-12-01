@@ -8,11 +8,17 @@
   (- (int (Math/floor (/ mass 3))) 2))
 
 (defn determine-fuel-fuel [mass acc]
-  (if (< (- (int (Math/floor (/ mass 3))) 2) 0)
+  (if (< (determine-fuel mass) 1)
     acc
     (recur
-     (- (int (Math/floor (/ mass 3))) 2)
-     (+ acc (- (int (Math/floor (/ mass 3))) 2)))))
+     (determine-fuel mass)
+     (+ acc (determine-fuel mass)))))
 
 (defn sum-fuel [fuel-parts]
   (reduce + fuel-parts))
+
+(defn answer1 [input]
+  (sum-fuel (map determine-fuel (parse-masses input))))
+
+(defn answer2 [input]
+  (sum-fuel (map #(determine-fuel-fuel % 0) (parse-masses input))))

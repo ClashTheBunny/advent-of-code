@@ -27,19 +27,19 @@
 
 (deftest advent01
   (testing "sum"
-    (is (= 2 (day01/sum-fuel (map day01/determine-fuel (day01/parse-masses "12"))))) 
-    (is (= 2 (day01/sum-fuel (map day01/determine-fuel (day01/parse-masses "14"))))) 
-    (is (= 3302760 (day01/sum-fuel (map day01/determine-fuel (day01/parse-masses (slurp "resources/2019/day01.txt")))))))
+    (is (= 2 (day01/answer1 "12")))
+    (is (= 2 (day01/answer1 "14")))
+    (is (= 3302760 (day01/answer1 (slurp "resources/2019/day01.txt")))))
   (testing "sum-sum"
-    (is (= 2 (day01/sum-fuel (map #(day01/determine-fuel-fuel % 0) (day01/parse-masses "14"))))) 
-    (is (= 966 (day01/sum-fuel (map #(day01/determine-fuel-fuel % 0) (day01/parse-masses "1969"))))) 
-    (is (= 50346 (day01/sum-fuel (map #(day01/determine-fuel-fuel % 0) (day01/parse-masses "100756")))))
-    (is (= 4951265 (day01/sum-fuel (map #(day01/determine-fuel-fuel % 0) (day01/parse-masses (slurp "resources/2019/day01.txt"))))))))
+    (is (= 2 (day01/answer2 "14")))
+    (is (= 966 (day01/answer2 "1969")))
+    (is (= 50346 (day01/answer2 "100756")))
+    (is (= 4951265 (day01/answer2 (slurp "resources/2019/day01.txt"))))))
 
 (comment
 
   (require '[clojure.tools.namespace.repl])
   (require '[clojure.test :refer [run-tests]] :reload-all)
-  (require '[advent-of-code-2019.core-test]) 
+  (require '[advent-of-code-2019.core-test])
   (clojure.tools.namespace.repl/refresh)
   (run-tests 'advent-of-code-2019.core-test))
