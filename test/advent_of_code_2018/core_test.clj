@@ -8,7 +8,7 @@
             ;; [advent-of-code-2018.day04 :as day04]
             ;; [advent-of-code-2018.day05 :as day05]
             ;; [advent-of-code-2018.day06 :as day06]
-            [advent-of-code-2018.day07 :as day07]))
+            ;; [advent-of-code-2018.day07 :as day07]))
             ;; [advent-of-code-2018.day08 :as day08]
             ;; [advent-of-code-2018.day09 :as day09]
             ;; [advent-of-code-2018.day10 :as day10]
@@ -101,11 +101,11 @@
       (is (= 16    (day06/distance-to-all-points-within 32 (slurp "resources/2018/day06.test.txt"))))
       (is (= 36136 (day06/distance-to-all-points-within 10000 (slurp "resources/2018/day06.txt"))))))
 
-(deftest advent07.1
+#_(deftest advent07.1
   (testing ""
     (is (= "CABDFE"  (:string (day07/solve (slurp "resources/2018/day07.test.txt") 1 0))))
     (is (= "ABDCJLFMNVQWHIRKTEUXOZSYPG" (:string (day07/solve (slurp "resources/2018/day07.txt") 1 0))))))
-(deftest advent07.2
+#_(deftest advent07.2
   (testing ""
     (is (= {:string "CABFDE" :timer 15} (day07/solve (slurp "resources/2018/day07.test.txt") 2 0)))
     (is (= {:string "ABLDNFWMCJVRHQITXKEUZOSYPG" :timer 896} (day07/solve (slurp "resources/2018/day07.txt") 5 60)))))
