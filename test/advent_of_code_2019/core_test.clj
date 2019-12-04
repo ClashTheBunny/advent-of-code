@@ -2,7 +2,7 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2019.day03 :as day03]))
+            [advent-of-code-2019.day04 :as day04]))
 
 #_(deftest advent01
    (testing "sum"
@@ -33,9 +33,24 @@
   ;   (is (= 50346 (day01/answer2 "100756")))
   ;   (is (= 4951265 (day01/answer2 (slurp "resources/2019/day01.txt"))))))
 
-(deftest advent03
+#_(deftest advent03
   (testing "one"
-    (is (= [1 2 3] (day03/answer1 [1 2 3])))))
+    (is (= 6 (day03/answer1 "U7,R6,D4,L4\nR8,U5,L5,D3")))
+    (is (= 159 (day03/answer1 "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83")))
+    (is (= 135 (day03/answer1 "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7")))
+    (is (= 135 (day03/answer1 (slurp "resources/2019/day03.txt"))))))
+
+(deftest advent04
+  (testing "one"
+    (is (day04/valid1 111111))
+    (is (not (day04/valid1 223450)))
+    (is (not (day04/valid1 123789)))
+    #_(is (= 960 (day04/answer1 [265275 781584]))))
+  (testing "two"
+    (is (day04/valid2 112233))
+    (is (not (day04/valid2 123444)))
+    (is (day04/valid2 111122))
+    (is (= 960 (day04/answer2 [265275 781584])))))
 
 (comment
   (do
