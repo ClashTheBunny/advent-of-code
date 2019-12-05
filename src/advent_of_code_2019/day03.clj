@@ -34,11 +34,21 @@
 (defn parse-instructions [program]
   (into [] (map parse-wire (s/split-lines program))))
 
+(def manhatan-distance
+  (comp (partial apply +) (partial map #(Math/abs ^long %))))
+
+(defn find-intersections [wires]
+  (set-tools/difference (apply set-tools/intersection
+                                               (map set wires))
+                                        #{[0 0]}))
+
+(defn positions-of-intersections [intersections wire]
+  (into [] (keep-indexed (fn [idx val] (when (intersections val) {val idx})) wire)))
+
 (defn answer1 [input]
-  (apply min (map (comp (partial apply +) (partial map #(Math/abs ^long %)))
-                  (set-tools/difference (apply set-tools/intersection
-                                               (map set (parse-instructions input)))
-                                        #{[0 0]}))))
+  (apply min (map manhatan-distance (find-intersections (parse-instructions input)))))
 
 (defn answer2 [input]
-  input)
+  (let [wires (parse-instructions input)
+        intersections (find-intersections wires)]
+    (second (apply min-key second (apply merge-with + (map (comp (partial into {}) (partial positions-of-intersections intersections)) wires))))))
