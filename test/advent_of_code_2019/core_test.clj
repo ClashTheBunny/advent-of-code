@@ -71,9 +71,11 @@
 
 (deftest advent06
   (testing "indirect and direct orbits"
-    (is (= [1002,4,3,4,99] (day/answer1 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L")))
-    (is (= "104 is too low" (day/answer1 (slurp "resources/2019/day06.txt"))))))
-
+    (is (= 42 (day/answer1 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L")))
+    (is (= 150150 (day/answer1 (slurp "resources/2019/day06.txt")))))
+  (testing "indirect and direct orbits"
+    (is (= 4 (day/answer2 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L\nK)YOU\nI)SAN")))
+    (is (= 352 (day/answer2 (slurp "resources/2019/day06.txt"))))))
 (comment
   (do
     (require '[clojure.tools.namespace.repl])
