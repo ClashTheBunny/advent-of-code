@@ -2,7 +2,7 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2019.day05 :as day]))
+            [advent-of-code-2019.day06 :as day]))
 
 #_(deftest advent01
    (testing "sum"
@@ -57,7 +57,7 @@
     (is (day/valid2 111122))
     #_(is (= 626 (day/answer2 [265275 781584])))))
 
-(deftest advent05
+#_(deftest advent05
   (testing "sum"
     #_(is (= [1002,4,3,4,99] (day/answer1 (day/parse-instructions "1002,4,3,4,33") 0 nil)))
     #_(is (= [1101,100,-1,4,99] (day/answer1 (day/parse-instructions "1101,100,-1,4,0") 0 nil)))
@@ -68,6 +68,11 @@
   #_(testing "sum-sum"
     (is (= 1202 (day/answer2 (day/parse-instructions (slurp "resources/2019/day.txt")) 4090701)))
     (is (= 1202 (day/answer2 (day/parse-instructions (slurp "resources/2019/day.txt")) 19690720)))))
+
+(deftest advent06
+  (testing "indirect and direct orbits"
+    (is (= [1002,4,3,4,99] (day/answer1 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L")))
+    (is (= "104 is too low" (day/answer1 (slurp "resources/2019/day06.txt"))))))
 
 (comment
   (do
