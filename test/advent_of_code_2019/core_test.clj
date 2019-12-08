@@ -2,7 +2,7 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2019.day05 :as day]))
+            [advent-of-code-2019.day08 :as day]))
 
 #_(deftest advent01
    (testing "sum"
@@ -34,48 +34,55 @@
   ;   (is (= 4951265 (day/answer2 (slurp "resources/2019/day.txt"))))))
 
 #_(deftest advent03
-  #_(testing "one"
-    (is (= 6 (day/answer1 "U7,R6,D4,L4\nR8,U5,L5,D3")))
-    (is (= 159 (day/answer1 "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83")))
-    (is (= 135 (day/answer1 "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7")))
-    #_(is (= 248 (day/answer1 (slurp "resources/2019/day03.txt")))))
-  (testing "two"
-    (is (= 30 (day/answer2 "U7,R6,D4,L4\nR8,U5,L5,D3")))
-    (is (= 610 (day/answer2 "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83")))
-    (is (= 410 (day/answer2 "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7")))
-    (is (= 28580 (day/answer2 (slurp "resources/2019/day03.txt"))))))
+   #_(testing "one"
+      (is (= 6 (day/answer1 "U7,R6,D4,L4\nR8,U5,L5,D3")))
+      (is (= 159 (day/answer1 "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83")))
+      (is (= 135 (day/answer1 "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7")))
+      #_(is (= 248 (day/answer1 (slurp "resources/2019/day03.txt")))))
+   (testing "two"
+     (is (= 30 (day/answer2 "U7,R6,D4,L4\nR8,U5,L5,D3")))
+     (is (= 610 (day/answer2 "R75,D30,R83,U83,L12,D49,R71,U7,L72\nU62,R66,U55,R34,D71,R55,D58,R83")))
+     (is (= 410 (day/answer2 "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51\nU98,R91,D20,R16,D67,R40,U7,R15,U6,R7")))
+     (is (= 28580 (day/answer2 (slurp "resources/2019/day03.txt"))))))
 
 #_(deftest advent04
-  (testing "one"
-    (is (day/valid1 111111))
-    (is (not (day/valid1 223450)))
-    (is (not (day/valid1 123789)))
-    #_(is (= 960 (day/answer1 [265275 781584]))))
-  (testing "two"
-    (is (day/valid2 112233))
-    (is (not (day/valid2 123444)))
-    (is (day/valid2 111122))
-    #_(is (= 626 (day/answer2 [265275 781584])))))
+   (testing "one"
+     (is (day/valid1 111111))
+     (is (not (day/valid1 223450)))
+     (is (not (day/valid1 123789)))
+     #_(is (= 960 (day/answer1 [265275 781584]))))
+   (testing "two"
+     (is (day/valid2 112233))
+     (is (not (day/valid2 123444)))
+     (is (day/valid2 111122))
+     #_(is (= 626 (day/answer2 [265275 781584])))))
 
-(deftest advent05
-  (testing "sum"
-    (is (= [1002,4,3,4,99] (:program (day/answer (day/parse-instructions "1002,4,3,4,33") 0 nil ""))))
-    (is (= [1101,100,-1,4,99] (:program (day/answer (day/parse-instructions "1101,100,-1,4,0") 0 nil ""))))
-    (is (= [2,3,0,6,99] (:program (day/answer (day/parse-instructions "2,3,0,3,99") 0 nil ""))))
-    (is (= [2,4,4,5,99,9801] (:program (day/answer (day/parse-instructions "2,4,4,5,99,0") 0 nil ""))))
-    (is (= [30,1,1,4,2,5,6,0,99] (:program (day/answer (day/parse-instructions "1,1,1,4,99,5,6,0,99") 0 nil nil))))
-    (is (= 11933517 (:output (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1 nil)))))
-  (testing "sum-sum"
-    #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 5 nil)))
-    #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1)))))
+#_(deftest advent05
+   (testing "sum"
+     (is (= [1002,4,3,4,99] (:program (day/answer (day/parse-instructions "1002,4,3,4,33") 0 nil ""))))
+     (is (= [1101,100,-1,4,99] (:program (day/answer (day/parse-instructions "1101,100,-1,4,0") 0 nil ""))))
+     (is (= [2,3,0,6,99] (:program (day/answer (day/parse-instructions "2,3,0,3,99") 0 nil ""))))
+     (is (= [2,4,4,5,99,9801] (:program (day/answer (day/parse-instructions "2,4,4,5,99,0") 0 nil ""))))
+     (is (= [30,1,1,4,2,5,6,0,99] (:program (day/answer (day/parse-instructions "1,1,1,4,99,5,6,0,99") 0 nil nil))))
+     (is (= 11933517 (:output (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1 nil)))))
+   (testing "sum-sum"
+     #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 5 nil)))
+     #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1)))))
 
 #_(deftest advent06
+   (testing "indirect and direct orbits"
+     (is (= 42 (day/answer1 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L")))
+     (is (= 150150 (day/answer1 (slurp "resources/2019/day06.txt")))))
+   (testing "indirect and direct orbits"
+     (is (= 4 (day/answer2 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L\nK)YOU\nI)SAN")))
+     (is (= 352 (day/answer2 (slurp "resources/2019/day06.txt"))))))
+
+(deftest advent08
   (testing "indirect and direct orbits"
-    (is (= 42 (day/answer1 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L")))
-    (is (= 150150 (day/answer1 (slurp "resources/2019/day06.txt")))))
-  (testing "indirect and direct orbits"
-    (is (= 4 (day/answer2 "COM)B\nB)C\nC)D\nD)E\nE)F\nB)G\nG)H\nD)I\nE)J\nJ)K\nK)L\nK)YOU\nI)SAN")))
-    (is (= 352 (day/answer2 (slurp "resources/2019/day06.txt"))))))
+    (is (= 828 (day/answer1 (slurp "resources/2019/day08.txt")))))
+  #_(testing "indirect and direct orbits"
+     (is (= 352 (day/answer2 (slurp "resources/2019/day08.txt"))))))
+
 (comment
   (do
     (require '[clojure.tools.namespace.repl])
@@ -83,5 +90,5 @@
     (require '[advent-of-code-2019.core-test])
     (do
       (clojure.tools.namespace.repl/refresh)
-      (run-tests 'advent-of-code-2019.core-test))
-    ))
+      (run-tests 'advent-of-code-2019.core-test))))
+    
