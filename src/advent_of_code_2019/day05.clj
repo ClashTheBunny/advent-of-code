@@ -8,21 +8,13 @@
   `(let [~'program (~'computer :program)
          ~'instruction-position (~'computer :instruction-position)
          ~'instruction (parse-instruction (get ~'program ~'instruction-position))
-         ~'mode (parse-mode ~'instruction) 
+         ~'mode (parse-mode ~'instruction)
          ~'opcode (parse-opcode ~'instruction)
          ~'input (~'computer :input)
          ~'output (~'computer :output)
          [~'instruction-fn ~'input-number ~'output-number] (instructions ~'opcode)
          ~'inputs (take ~'input-number (drop (inc ~'instruction-position) ~'program))]
      ~op))
-
-#_(defn generic-opcode [program instruction-position input-number]
-   (assoc program (mode3 program (+ instruction-position input-number 1))
-     (apply
-       instruction-fn
-       (map
-         #(get program ((nth mode %) program (+ instruction-position 1 %)))
-         (range input-number)))))
 
 (def instructions
   {1 [+ 2 1]
@@ -92,26 +84,39 @@
      (assoc computer
        :instruction-position (second inputs)))))
 
+(defn op-store-if-equals [computer]
+  (header
+   (if (not= 0 (first inputs))
+     computer
+     (assoc computer
+       :instruction-position (second inputs)))))
+
+(defn generic-opcode [computer]
+  (header
+   (assoc program ((last mode) program (+ instruction-position input-number 1))
+     (apply
+       instruction-fn
+       (map
+         #(get program ((nth mode %) program (+ instruction-position 1 %)))
+         (range input-number))))))
+
 (defn execute-instruction [computer]
   (header
    (if (= 99 opcode)
       computer
       (recur
        (case opcode
+         8 (op-store-if-equals computer)
+         7 (op-store-if-less computer)
          6 (op-jump-if-false computer)
          5 (op-jump-if-true computer)
          4 (op-output computer)
          3 (op-input computer)
-        {:program (assoc program ((nth mode 2) program (+ instruction-position input-number 1))
-                           (apply
-                            instruction-fn
-                            (map
-                             #(get program ((nth mode %) program (+ instruction-position 1 %)))
-                             (range input-number))))
+        {:program (generic-opcode computer)
          :instruction-position (next-instruction-position computer)
          :input input
          :output output})))))
-       
+
 
 (defn answer [program instruction-position input output]
     (execute-instruction {:program program
