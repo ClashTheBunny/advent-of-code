@@ -4,13 +4,25 @@
 (defn parse-instructions [program]
   (into [] (map read-string (s/split program #","))))
 
-#_(defn generic-opcode [program instruction-position input-number ]
-  (assoc program (mode3 program (+ instruction-position input-number 1))
-    (apply
-      instruction-fn
-      (map
-        #(get program ((nth mode %) program (+ instruction-position 1 %)))
-        (range input-number)))))
+(defmacro header [op]
+  `(let [~'program (~'computer :program)
+         ~'instruction-position (~'computer :instruction-position)
+         ~'instruction (parse-instruction (get ~'program ~'instruction-position))
+         ~'mode (parse-mode ~'instruction) 
+         ~'opcode (parse-opcode ~'instruction)
+         ~'input (~'computer :input)
+         ~'output (~'computer :output)
+         [~'instruction-fn ~'input-number ~'output-number] (instructions ~'opcode)
+         ~'inputs (take ~'input-number (drop (inc ~'instruction-position) ~'program))]
+     ~op))
+
+#_(defn generic-opcode [program instruction-position input-number]
+   (assoc program (mode3 program (+ instruction-position input-number 1))
+     (apply
+       instruction-fn
+       (map
+         #(get program ((nth mode %) program (+ instruction-position 1 %)))
+         (range input-number)))))
 
 (def instructions
   {1 [+ 2 1]
@@ -44,96 +56,44 @@
   (reverse (map mode-fn (take 3 instruction))))
 
 (defn next-instruction-position [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)]
+  (header
     (reduce + (inc instruction-position) (rest (instructions (parse-opcode (parse-instruction (get program instruction-position))))))))
 
 (defn op-output [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)]
-  (assoc computer
-     :output (instruction-fn ((first mode) program (first (take input-number (drop (inc instruction-position) program)))))
-     :instruction-position (next-instruction-position computer))))
+  (header
+   (assoc computer
+      :output (instruction-fn ((first mode) program (first (take input-number (drop (inc instruction-position) program)))))
+      :instruction-position (next-instruction-position computer))))
 
 (defn op-input [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)]
-  (assoc computer
-     :program (assoc program (get program (+ instruction-position input-number 1)) input)
-     :instruction-position (next-instruction-position computer))))
+  (header
+   (assoc computer
+      :program (assoc program (get program (+ instruction-position input-number 1)) input)
+      :instruction-position (next-instruction-position computer))))
 
 (defn op-jump-if-true [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)
-        inputs (take input-number (drop (inc instruction-position) program))]
-  (if (= 0 (first inputs))
-    computer
-    (assoc computer
-      :instruction-position (second inputs)))))
+  (header
+   (if (= 0 (first inputs))
+     computer
+     (assoc computer
+       :instruction-position (second inputs)))))
 
 (defn op-jump-if-false [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)
-        inputs (take input-number (drop (inc instruction-position) program))]
-  (if (not= 0 (first inputs))
-    computer
-    (assoc computer
-      :instruction-position (second inputs)))))
+  (header
+   (if (not= 0 (first inputs))
+     computer
+     (assoc computer
+       :instruction-position (second inputs)))))
 
 (defn op-store-if-less [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)
-        inputs (take input-number (drop (inc instruction-position) program))]
-  (if (not= 0 (first inputs))
-    computer
-    (assoc computer
-      :instruction-position (second inputs)))))
+  (header
+   (if (not= 0 (first inputs))
+     computer
+     (assoc computer
+       :instruction-position (second inputs)))))
 
 (defn execute-instruction [computer]
-  (let [program (computer :program)
-        instruction-position (computer :instruction-position)
-        instruction (parse-instruction (get program instruction-position))
-        mode (parse-mode instruction) 
-        opcode (parse-opcode instruction)
-        input (computer :input)
-        output (computer :output)
-        [instruction-fn input-number output-number] (instructions opcode)]
+  (header
    (if (= 99 opcode)
       computer
       (recur
@@ -142,27 +102,33 @@
          5 (op-jump-if-true computer)
          4 (op-output computer)
          3 (op-input computer)
-       {:program (assoc program ((nth mode 2) program (+ instruction-position input-number 1))
-                          (apply
-                           instruction-fn
-                           (map
-                            #(get program ((nth mode %) program (+ instruction-position 1 %)))
-                            (range input-number))))
-        :instruction-position (next-instruction-position computer)
-        :input input
-        :output output}
-       )))))
-
-(comment
-  (def program [1002,4,3,4,33])
-  (def instruction-position 0)
-  (def input-number 2)
-  (def mode [get (fn [x y] y) get])
-  (nth mode 0)
-  )
+        {:program (assoc program ((nth mode 2) program (+ instruction-position input-number 1))
+                           (apply
+                            instruction-fn
+                            (map
+                             #(get program ((nth mode %) program (+ instruction-position 1 %)))
+                             (range input-number))))
+         :instruction-position (next-instruction-position computer)
+         :input input
+         :output output})))))
+       
 
 (defn answer [program instruction-position input output]
     (execute-instruction {:program program
                           :instruction-position instruction-position
                           :input input
                           :output output}))
+
+(comment
+  (do
+    (require '[clojure.tools.namespace.repl])
+    (require '[clojure.test :refer [run-tests]] :reload-all)
+    (require '[advent-of-code-2019.core-test])
+    (do
+      (clojure.tools.namespace.repl/refresh)
+      (run-tests 'advent-of-code-2019.core-test)))
+  (def program [1002,4,3,4,33])
+  (def instruction-position 0)
+  (def input-number 2)
+  (def mode [get (fn [x y] y) get])
+  (nth mode 0))
