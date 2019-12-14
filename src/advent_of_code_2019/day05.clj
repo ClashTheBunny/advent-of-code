@@ -8,14 +8,21 @@
   `(let [~'program (~'computer :program)
          ~'instruction-position (~'computer :instruction-position)
          ~'instruction (parse-instruction (get ~'program ~'instruction-position))
-         ~'mode (parse-mode ~'instruction)
+         ~'modes (parse-mode ~'instruction)
          ~'opcode (parse-opcode ~'instruction)
          ~'input (~'computer :input)
-         ~'output (~'computer :output)
+         ~'computer-output (~'computer :computer-output)
          [~'instruction-fn ~'input-number ~'output-number] (instructions ~'opcode)
-         ~'inputs (take ~'input-number (drop (inc ~'instruction-position) ~'program))]
+         ~'inputs (take ~'input-number (drop (inc ~'instruction-position) ~'program))
+         ~'outputs (take ~'output-number (drop (+ 1 ~'input-number ~'instruction-position) ~'program))]
      ~op))
 
+(defn addr-mode-to-addr [instruction-position modes input-number output-number]
+  (for [mode modes
+        :let [y (* mode 3)]
+        :when (even? y)]
+      y))
+  
 (def instructions
   {1 [+ 2 1]
    2 [* 2 1]
@@ -54,7 +61,7 @@
 (defn op-output [computer]
   (header
    (assoc computer
-      :output (instruction-fn ((first mode) program (first (take input-number (drop (inc instruction-position) program)))))
+      :computer-output (instruction-fn ((first modes) program (first (take input-number (drop (inc instruction-position) program)))))
       :instruction-position (next-instruction-position computer))))
 
 (defn op-input [computer]
@@ -93,11 +100,11 @@
 
 (defn generic-opcode [computer]
   (header
-   (assoc program ((last mode) program (+ instruction-position input-number 1))
+   (assoc program ((last modes) program (+ instruction-position input-number 1))
      (apply
        instruction-fn
        (map
-         #(get program ((nth mode %) program (+ instruction-position 1 %)))
+         #(get program ((nth modes %) program (+ instruction-position 1 %)))
          (range input-number))))))
 
 (defn execute-instruction [computer]
@@ -115,14 +122,15 @@
         {:program (generic-opcode computer)
          :instruction-position (next-instruction-position computer)
          :input input
-         :output output})))))
+         :computer-output computer-output})))))
 
 
-(defn answer [program instruction-position input output]
+(defn answer [program instruction-position input computer-output]
     (execute-instruction {:program program
                           :instruction-position instruction-position
+                          :relative-offset 0
                           :input input
-                          :output output}))
+                          :computer-output computer-output}))
 
 (comment
   (do
@@ -135,5 +143,5 @@
   (def program [1002,4,3,4,33])
   (def instruction-position 0)
   (def input-number 2)
-  (def mode [get (fn [x y] y) get])
-  (nth mode 0))
+  (def modes [get (fn [x y] y) get])
+  (nth modes 0))
