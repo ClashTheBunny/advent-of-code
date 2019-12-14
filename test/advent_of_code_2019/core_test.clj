@@ -2,7 +2,7 @@
   (:require [clojure.test :refer :all]
             [clojure.string :as s]
             [clojure.core.reducers :as r]
-            [advent-of-code-2019.day05 :as day]))
+            [advent-of-code-2019.day10 :as day]))
 
 #_(deftest advent01
    (testing "sum"
@@ -57,17 +57,17 @@
      (is (day/valid2 111122))
      #_(is (= 626 (day/answer2 [265275 781584])))))
 
-(deftest advent05
- (testing "sum"
-   (is (= [1002,4,3,4,99] (:program (day/answer (day/parse-instructions "1002,4,3,4,33") 0 nil ""))))
-   (is (= [1101,100,-1,4,99] (:program (day/answer (day/parse-instructions "1101,100,-1,4,0") 0 nil ""))))
-   (is (= [2,3,0,6,99] (:program (day/answer (day/parse-instructions "2,3,0,3,99") 0 nil ""))))
-   (is (= [2,4,4,5,99,9801] (:program (day/answer (day/parse-instructions "2,4,4,5,99,0") 0 nil ""))))
-   (is (= [30,1,1,4,2,5,6,0,99] (:program (day/answer (day/parse-instructions "1,1,1,4,99,5,6,0,99") 0 nil nil))))
-   (is (= 11933517 (:output (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1 nil)))))
- (testing "sum-sum"
-   #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 5 nil)))
-   #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1)))))
+#_(deftest advent05
+   (testing "sum"
+     (is (= [1002,4,3,4,99] (:program (day/answer (day/parse-instructions "1002,4,3,4,33") 0 nil ""))))
+     (is (= [1101,100,-1,4,99] (:program (day/answer (day/parse-instructions "1101,100,-1,4,0") 0 nil ""))))
+     (is (= [2,3,0,6,99] (:program (day/answer (day/parse-instructions "2,3,0,3,99") 0 nil ""))))
+     (is (= [2,4,4,5,99,9801] (:program (day/answer (day/parse-instructions "2,4,4,5,99,0") 0 nil ""))))
+     (is (= [30,1,1,4,2,5,6,0,99] (:program (day/answer (day/parse-instructions "1,1,1,4,99,5,6,0,99") 0 nil nil))))
+     (is (= 11933517 (:computer-output (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1 nil)))))
+   (testing "sum-sum"
+     #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 5 nil)))
+     #_(is (= 1202 (day/answer (day/parse-instructions (slurp "resources/2019/day05.txt")) 0 1)))))
 
 #_(deftest advent06
    (testing "indirect and direct orbits"
@@ -83,6 +83,16 @@
     #_(testing "indirect and direct orbits"
        (is (= 352 (day/answer2 (slurp "resources/2019/day08.txt"))))))
 
+(def example-map-1
+  ".#..#\n.....\n#####\n....#\n...##")
+
+(def count-los-map-1
+  ".7..7\n.....\n67775\n....7\n...87")
+
+(deftest advent10
+  (testing "line of sight"
+    (is (= (day/parse-asteroid-map count-los-map-1) (day/count-los example-map-1)))))
+  
 (comment
   (do
     (require '[clojure.tools.namespace.repl])
